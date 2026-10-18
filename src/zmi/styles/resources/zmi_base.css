@@ -3,12 +3,6 @@
 
 /* ZOPE 4+ Base Styles */
 
-@media (max-width: 576px) {
-	.hidden-xs {
-		display:none;
-	}
-}
-
 body.zmi {
 	font-family: "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
 }
@@ -106,16 +100,16 @@ a:hover {
 .zmi-controls > * {
 	margin-bottom:.6rem;
 }
-.zmi .zmi-controls .btn.btn-primary,
-.zmi a.btn.btn-primary,
-.zmi input.btn.btn-primary,
-.zmi .btn-primary:not(:disabled):not(.disabled):active {
+.zmi .zmi-controls .btn-solid.theme-primary,
+.zmi a.btn-solid.theme-primary,
+.zmi input.btn-solid.theme-primary,
+.zmi .btn-solid.theme-primary:not(:disabled):active {
   background-color:white !important;
   color:#6c757d;
   border-color:#6c757d;
 }
-.zmi-controls .btn.btn-primary:hover,
-input.btn.btn-primary:hover {
+.zmi-controls .btn-solid.theme-primary:hover,
+input.btn-solid.theme-primary:hover {
   background-color:#e9ecef !important;
 }
 
@@ -293,8 +287,8 @@ form.zmi-upload {
   }
 }
 @media (min-width: 960px) {
-	.zmi.zmi-manage_interfaces .zmi-controls > input.btn,
-	.zmi form#objectItems .zmi-controls > .input-group input.btn {
+	.zmi.zmi-manage_interfaces .zmi-controls > input.btn-solid,
+	.zmi form#objectItems .zmi-controls > .input-group input.btn-solid {
 		min-width:7rem;
 	}
 }
@@ -361,8 +355,8 @@ form.zmi-upload {
 	}
 }
 @media (max-width: 768px) {
-	.zmi.zmi-manage_access form[action='manage_reportUserPermissions'] .form-group.row.form-inline input,
-	.zmi.zmi-manage_access form[action='manage_reportUserPermissions'] .form-group.row.form-inline label  {
+	.zmi.zmi-manage_access form[action='manage_reportUserPermissions'] .form-group.row.d-flex input,
+	.zmi.zmi-manage_access form[action='manage_reportUserPermissions'] .form-group.row.d-flex label  {
 		margin-bottom:.5rem;
 	}
 }
@@ -490,8 +484,8 @@ td.zmi-rolename-check:hover {
 .zmi-userlist .list-group .list-group-item {
 	padding-left:2rem;
 }
-.zmi-controls input.form-check-input,
-.zmi-userlist .list-group .list-group-item input.form-check-input {
+.zmi-controls input.check,
+.zmi-userlist .list-group .list-group-item input.check {
 	margin-top:.4rem;
 }
 .zmi-userlist .list-group .list-group-item i.fa-user {
@@ -577,28 +571,26 @@ table.main-table td img {
 	color:silver;
 	height:42px;
 }
-#menu_buttons a.dropdown-toggle:hover,
-#menu_buttons.show a.dropdown-toggle {
+#menu_buttons button[data-bs-toggle="menu"]:hover,
+#menu_buttons button[data-bs-toggle="menu"][aria-expanded="true"] {
 	color:white;
 }
-#menu_buttons ul.dropdown-menu {
-	margin: 42px 0 0 0;
+#menu_buttons .menu {
+	margin: 0;
 	padding: 0.5em 1em;
 	font-size: 14px;
 	box-shadow: none;
-	transform: none !important;
 	line-height: 2.3;
-	left: 0 !important;
 	border: 0;
 	border-radius: 0;
 	background: #495057;
 	height: calc( 100vh - 42px );
 	width: 100%;
 }
-#menu_buttons ul.dropdown-menu li a {
+#menu_buttons .menu .menu-item {
 	color:silver;
 }
-#menu_buttons ul.dropdown-menu li a:hover {
+#menu_buttons .menu .menu-item:hover {
 	color:white;
 }
 
@@ -642,15 +634,8 @@ div#menu_tree i.icon.icon-collapse-alt:focus {
 /* /MANAGE MENU */
 
 
-.zmi .btn.btn-primary.form-control-file {
-	border-color:#ced4da;
-}
-.zmi .custom-file label.custom-file-label span {
-	max-width: calc(100% - 80px);
-	display:inline-block;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
+.zmi input[type="file"].form-control {
+	max-width: 100%;
 }
 /* CUSTOM ICON: Folder (Ordered) */
 .far.fa-folder.zmi-icon-folder-ordered {
@@ -836,15 +821,15 @@ header.navbar ul.navbar-nav li.zmi-addItemSelect select.form-control-sm:not([dis
 	#zmi-modal {
 		padding-left:.5rem;
 	}
-	#zmi-modal .modal-dialog {
+	#zmi-modal {
 		max-width:-moz-fit-content;
 		max-width: fit-content;
 	}
-	#zmi-modal .modal-body {
+	#zmi-modal .dialog-body {
 		width:calc(100vw - 300px);
 		min-width:500px;
 	}
-	#zmi-modal .modal-body[data-add_type="addIdManager"] {
+	#zmi-modal .dialog-body[data-add_type="addIdManager"] {
 		min-width:800px;
 	}
 }
@@ -940,12 +925,12 @@ header.navbar select.form-control-sm,
 .zmi-manage_menu #menu_buttons {
 	background: #354f67;
 }
-.zmi-manage_menu #menu_buttons ul.dropdown-menu  {
+.zmi-manage_menu #menu_buttons .menu  {
 	background-color:#646d75;
 }
 
 @media (min-width: 960px) {
-	.zmi-manage_menu #menu_buttons ul.dropdown-menu {
+	.zmi-manage_menu #menu_buttons .menu {
 		background-image:url("logo/Zope_white_opacity12.svg");
 		background-size:97%;
 		background-position: bottom center;
@@ -970,15 +955,15 @@ header.navbar select.form-control-sm,
 }
 
 .zmi-connection_info {
-    display: none;
+	display: none;
 }
 
 #request_uri {
-    margin-bottom: 0;
+	margin-bottom: 0;
 }
 
 #conn_info {
-    margin-top: 1rem;
+	margin-top: 1rem;
 }
 
 /* EXAMPLE: IMPLANT YOUR LOGO */
@@ -987,7 +972,7 @@ header.navbar select.form-control-sm,
 		height:100vh;
 	}
 	.zmi-manage_menu,
-	.zmi-manage_menu #menu_buttons ul.dropdown-menu {
+	.zmi-manage_menu #menu_buttons .menu {
 		background-size:contain;
 		background-position: bottom left;
 		background-repeat:no-repeat;
@@ -995,7 +980,7 @@ header.navbar select.form-control-sm,
 	.zmi-manage_menu {
 		background-image:url("logo/Zope_black_opacity12.svg");
 	}
-	.zmi-manage_menu #menu_buttons ul.dropdown-menu  {
+	.zmi-manage_menu #menu_buttons .menu  {
 		background-image:url("logo/Zope_opacity12.svg");
 	}
 	@media (min-width: 768px) {

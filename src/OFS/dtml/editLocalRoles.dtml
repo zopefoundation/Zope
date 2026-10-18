@@ -25,7 +25,7 @@
           <dtml-if "_vars['sequence-item'] not in ('Anonymous','Shared',
                                                    'Authenticated')">
             <tr>
-              <td class="zmi-object-check text-right">
+              <td class="zmi-object-check text-end">
                 <input type="checkbox" name="roles:list"
                        id="&dtml-sequence-item;"
                        value="&dtml-sequence-item;"
@@ -41,7 +41,7 @@
     </table>
 
     <div class="zmi-controls">
-      <input  class="btn btn-primary" type="submit" value="Save Changes" />
+      <input  class="btn-solid theme-primary" type="submit" value="Save Changes" />
     </div>
 
   </form>

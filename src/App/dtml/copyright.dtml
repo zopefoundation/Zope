@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
 
   <title>Zope Public License (ZPL) Version 2.1</title>
-  <link rel="stylesheet" type="text/css" href="&dtml-BASEPATH1;/++resource++zmi/bootstrap-4.6.0/bootstrap.min.css" />
+  <link rel="stylesheet" type="text/css" href="&dtml-BASEPATH1;/++resource++zmi/bootstrap-6.0.0/bootstrap.min.css" />
   <link rel="stylesheet" type="text/css" href="&dtml-BASEPATH1;/++resource++zmi/zmi_base.css" />
 
   <link rel="shortcut icon" type="image/x-icon" href="&dtml-BASEPATH1;/++resource++logo/favicon/favicon.ico" />
@@ -22,7 +22,7 @@
 
 <body id="nodeid-" class="zmi zmi-Folder zmi-zope_copyright">
 
-  <header class="navbar navbar-nav navbar-expand navbar-dark">
+  <header class="navbar navbar-nav navbar-expand">
     <h2>Zope Public License (ZPL) Version 2.1</h2>
   </header>
 

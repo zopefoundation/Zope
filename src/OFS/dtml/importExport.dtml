@@ -20,27 +20,27 @@
   <form action="manage_exportObject" method="post" class="zmi-export">
 
     <div class="form-group row">
-      <label for="id" class="col-sm-3 col-md-2">Export object id</label>
-      <div class="col-sm-9 col-md-10">
+      <label for="id" class="sm:col-3 md:col-2">Export object id</label>
+      <div class="sm:col-9 md:col-10">
         <input class="form-control" type="text" name="id"
                value="<dtml-if ids><dtml-var "ids[0]" html_quote></dtml-if>"/>
       </div>
     </div>
 
     <div class="form-group row">
-      <label for="download" class="col-sm-3 col-md-2">Export to</label>
-      <div class="col-sm-9 col-md-10" id="download">
-        <div class="form-check">
-          <input class="form-check-input" type="radio" name="download:int"
+      <label for="download" class="sm:col-3 md:col-2">Export to</label>
+      <div class="sm:col-9 md:col-10" id="download">
+        <div>
+          <input class="check" type="radio" name="download:int"
                  value="1" id="download_local" />
-          <label for="download_local" class="form-check-label">
+          <label for="download_local" class="form-label">
             Download to local machine
           </label>
         </div>
-        <div class="form-check">
-          <input class="form-check-input" type="radio" name="download:int"
+        <div>
+          <input class="check" type="radio" name="download:int"
                  value="0" id="download_server" checked />
-          <label for="download_server" class="form-check-label">
+          <label for="download_server" class="form-label">
             Save to file on server
           </label>
         </div>
@@ -48,7 +48,7 @@
     </div>
 
     <div class="zmi-controls">
-      <input class="btn btn-primary" type="submit" name="submit" value="Export" />
+      <input class="btn-solid theme-primary" type="submit" name="submit" value="Export" />
     </div>
 
   </form>
@@ -76,8 +76,8 @@
 
 
     <div class="form-group row">
-      <label for="file" class="col-sm-3 col-md-2">Import file name</label>
-      <div class="col-sm-9 col-md-10">
+      <label for="file" class="sm:col-3 md:col-2">Import file name</label>
+      <div class="sm:col-9 md:col-10">
         <select class="form-control" id="file" name="file">
           <dtml-in "list_imports()">
             <option value="<dtml-var sequence-item>">
@@ -89,19 +89,19 @@
     </div>
 
     <div class="form-group row">
-      <label for="ownership" class="col-sm-3 col-md-2">Ownership</label>
-      <div class="col-sm-9 col-md-10" id="Ownership">
-        <div class="form-check">
-          <input type="radio" class="form-check-input" name="set_owner:int"
+      <label for="ownership" class="sm:col-3 md:col-2">Ownership</label>
+      <div class="sm:col-9 md:col-10" id="Ownership">
+        <div>
+          <input type="radio" class="check" name="set_owner:int"
                  value="1" id="owner_take" checked />
-          <label for="owner_take" class="form-check-label">
+          <label for="owner_take" class="form-label">
             Take ownership of imported objects
           </label>
         </div>
-        <div class="form-check">
-          <input type="radio" class="form-check-input" name="set_owner:int"
+        <div>
+          <input type="radio" class="check" name="set_owner:int"
                  value="0" id="owner_retain" />
-          <label for="owner_retain" class="form-check-label">
+          <label for="owner_retain" class="form-label">
             Retain existing ownership information
           </label>
         </div>
@@ -109,15 +109,15 @@
     </div>
 
     <div class="form-group row">
-      <label for="suppress_events" class="col-sm-3 col-md-2">
+      <label for="suppress_events" class="sm:col-3 md:col-2">
         Suppress events
       </label>
-      <div class="col-sm-9 col-md-10" id="Ownership">
-        <div class="form-check">
-          <input type="checkbox" class="form-check-input"
+      <div class="sm:col-9 md:col-10" id="Ownership">
+        <div>
+          <input type="checkbox" class="check"
                  name="suppress_events:int"
                  value="1" id="suppress_events" />
-          <label for="suppress_events" class="form-check-label">
+          <label for="suppress_events" class="form-label">
             Suppress events during import. Dangerous, see comment above.
           </label>
         </div>
@@ -125,7 +125,7 @@
     </div>
 
     <div class="zmi-controls">
-      <input class="btn btn-primary" type="submit" name="submit" value="Import" />
+      <input class="btn-solid theme-primary" type="submit" name="submit" value="Import" />
     </div>
 
   </form>

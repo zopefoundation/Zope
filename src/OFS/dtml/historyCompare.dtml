@@ -21,7 +21,7 @@
 
 	<dtml-else>
 
-		<div class="alert alert-warning">This object does not provide comparison support.</div>
+		<div class="alert theme-warning">This object does not provide comparison support.</div>
 
 	</dtml-if>
 

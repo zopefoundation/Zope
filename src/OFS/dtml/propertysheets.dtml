@@ -32,7 +32,7 @@
 		</table>
 
 		<div class="zmi-controls">
-			<input class="btn btn-primary" type="submit" name="manage_delPropertySheets:method" value="Delete" />
+			<input class="btn-solid theme-primary" type="submit" name="manage_delPropertySheets:method" value="Delete" />
 		</div>
 
 
@@ -43,7 +43,7 @@
 		<div class="form-group zmi-controls mt-2">
 			<input type="text" placeholder="Name" title="Name" class="form-control" name="id" value="" />
 			<input type="text" placeholder="Namespace" title="Namespace" class="form-control" name="ns" value="" />
-			<input class="btn btn-primary" type="submit" name="manage_addPropertySheet:method" value="Add" />
+			<input class="btn-solid theme-primary" type="submit" name="manage_addPropertySheet:method" value="Add" />
 		</div>
 
 	</form>

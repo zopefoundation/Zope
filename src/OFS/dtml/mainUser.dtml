@@ -13,7 +13,7 @@
 			<ul class="list-group">
 				<dtml-in user_names>
 					<li class="list-group-item">
-						<input type="checkbox" class="form-check-input" name="names:list" value="&dtml-sequence-item;" />
+						<input type="checkbox" class="check" name="names:list" value="&dtml-sequence-item;" />
 						<i data-title="User" class="fa fa-user"></i>
 						<a href="manage_users?name=&dtml.url_quote-sequence-item;&submit=Edit">&dtml-sequence-item;</a>
 					</li>
@@ -21,16 +21,16 @@
 			</ul>
 
 			<div class="zmi-controls">
-				<input class="btn btn-primary" type="submit" name="submit" value="Add..." />
-				<input class="btn btn-primary" type="submit" name="submit" value="Delete" />
+				<input class="btn-solid theme-primary" type="submit" name="submit" value="Add..." />
+				<input class="btn-solid theme-primary" type="submit" name="submit" value="Delete" />
 			</div>
 
 		<dtml-else>
 
-			<div class="alert alert-info">There are no users defined.</div>
+			<div class="alert theme-info">There are no users defined.</div>
 
 			<div class="zmi-controls">
-				<input class="btn btn-primary" type="submit" name="submit" value="Add..." />
+				<input class="btn-solid theme-primary" type="submit" name="submit" value="Add..." />
 			</div>
 
 		</dtml-if>

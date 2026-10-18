@@ -15,7 +15,11 @@
 	<link rel="stylesheet" type="text/css" href="&dtml-sequence-item;" />
 </dtml-in>
 <dtml-in js_urls>
-	<script src="&dtml-sequence-item;"></script>
+	<dtml-if "_['sequence-item'].endswith('/bootstrap-6.0.0/bootstrap.bundle.min.js')">
+		<script type="module" src="&dtml-sequence-item;"></script>
+	<dtml-else>
+		<script src="&dtml-sequence-item;"></script>
+	</dtml-if>
 </dtml-in>
 
 <link rel="shortcut icon" type="image/x-icon" href="&dtml-BASEPATH1;/++resource++logo/favicon/favicon.ico" />

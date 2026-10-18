@@ -12,7 +12,7 @@
 			</p>
 
 			<table class="table">
-				<thead class="thead-light">
+				<thead>
 					<tr class="table-sm">
 						<th scope="col">&nbsp;</th>
 						<th scope="col">Name</th>
@@ -60,7 +60,7 @@
 											><input type="text" class="form-control" name="&dtml-id;:&dtml-charset_tag;&dtml-type;"
 												value="<dtml-var "getProperty(id)" html_quote>" />
 										<dtml-elif "type=='boolean'"
-											><div class="form-check"><input type="checkbox" class="form-check-input" name="&dtml-id;:&dtml-type;"
+											><div><input type="checkbox" class="check" name="&dtml-id;:&dtml-type;"
 												<dtml-if "getProperty(id)">checked="checked"</dtml-if> /></div>
 										<dtml-elif "type in ['tokens','utokens']"
 											><input type="text" class="form-control" name="&dtml-id;:&dtml-charset_tag;&dtml-type;"
@@ -121,7 +121,7 @@
 									</dtml-if>
 
 									<dtml-if "id=='title' and 'd' in _['sequence-item'].get('mode', 'awd')"
-										><small class="form-help text-danger"><strong>Warning:</strong>
+										><small class="form-help fg-danger"><strong>Warning:</strong>
 											be aware that removing <em>title</em> without re-adding it might be dangerous.
 										</small>
 									</dtml-if>
@@ -140,9 +140,9 @@
 			</table>
 
 			<div class="zmi-controls">
-				<input name="manage_editProperties:method" type="submit" class="btn btn-primary" value="Save Changes" />
+				<input name="manage_editProperties:method" type="submit" class="btn-solid theme-primary" value="Save Changes" />
 				<dtml-if property_extensible_schema__
-					><input name="manage_delProperties:method" type="submit" class="btn btn-primary" value="Delete" />
+					><input name="manage_delProperties:method" type="submit" class="btn-solid theme-primary" value="Delete" />
 					<dtml-comment>
 						This needs some community review before exposing it officially.
 						<input type="submit" name="manage_propertyTypeForm:method" value="Change Names/Types" />
@@ -170,7 +170,7 @@
 				To add a new property, enter a name, type and value for the new
 				property and click the <em>Add</em>-button.
 			</p>
-			<div class="form-group form-inline zmi-controls mt-2">
+			<div class="form-group d-flex flex-wrap zmi-controls mt-2">
 				<input type="text" placeholder="Name" title="Name" class="form-control" name="id:<dtml-var "REQUEST.charset.lower()=='utf-8' and 'UTF-8:' or ''">string" value="" />
 				<select name="type" title="Data Type"placeholder="Type" class="form-control">
 					<option>boolean</option>
@@ -197,7 +197,7 @@
 					<dtml-else
 						>name="value:string"
 					</dtml-if> />
-				<input class="btn btn-primary" type="submit" name="submit" value="Add" />
+				<input class="btn-solid theme-primary" type="submit" name="submit" value="Add" />
 			</div>
 		</form>
 	</dtml-if>

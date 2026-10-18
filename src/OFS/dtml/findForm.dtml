@@ -31,7 +31,7 @@
 <dtml-unless batch_size><dtml-call "REQUEST.set('batch_size',20)"></dtml-unless>
 
 <dtml-if results>
-	<div class="alert alert-success">
+	<div class="alert theme-success">
 		Displaying items
 		<dtml-in name="results" size=batch_size start=query_start
 			><dtml-if sequence-start>&dtml-sequence-number;</dtml-if
@@ -43,7 +43,7 @@
 		your search terms below.
 	</div>
 <dtml-else>
-	<div class="alert alert-danger">
+	<div class="alert theme-danger">
 		No items were found matching your query. You can
 		<a href="#zmi-search-form">revise</a> your search terms below.
 	</div>
@@ -59,15 +59,15 @@
 	<nav class="zmi-find-results nav row mb-2">
 	<div class="col-6">
 	<dtml-in name="results" previous size=batch_size start=query_start>
-		<a class="btn btn-primary float-left"
+		<a class="btn-solid theme-primary float-start"
 			href="<dtml-var "REQUEST.URL" html_quote>&dtml-sequence-query;query_start=&dtml-previous-sequence-start-number;">
 			<i class="fa fa-caret-left"></i>&nbsp;&nbsp;Previous
 		</a>
 	</dtml-in>
 	</div>
-	<div class="col-6 text-right">
+	<div class="col-6 text-end">
 	<dtml-in name="results" next size=batch_size start=query_start>
-		<a class="btn btn-primary"
+		<a class="btn-solid theme-primary"
 			href="<dtml-var "REQUEST.URL" html_quote>&dtml-sequence-query;query_start=&dtml-next-sequence-start-number;">
 			Next&nbsp;&nbsp;<i class="fa fa-caret-right"></i>
 		</a>
@@ -201,9 +201,9 @@
 				<option value="meta_type">Type</option>
 				<option value="id">Id</option>
 			</select>
-			<div class="form-check px-4 mt-2">
-				<input id="rkey" class="form-check-input" type="checkbox" name="rkey" value="reverse" />
-				<label for="rkey" class="form-check-label">Reverse?</label>
+			<div class=" px-4 mt-2">
+				<input id="rkey" class="check" type="checkbox" name="rkey" value="reverse" />
+				<label for="rkey" class="form-label">Reverse?</label>
 			</div>
 		</div>
 	</td>
@@ -214,13 +214,13 @@
 		<label for="mod" class="form-label">Modified:</label>
 	</td>
 	<td>
-		<div class="form-inline">
+		<div class="d-flex flex-wrap">
 			<div class="input-group px-0 col-12">
-				<select id="mod" name="obj_mspec" class="input-group-prepend form-control col-4 col-md-3">
+				<select id="mod" name="obj_mspec" class=" form-control col-4 md:col-3">
 					<option value="&lt;"> before</option>
 					<option value="&gt;"> after</option>
 				</select>
-				<input class="form-control col-8 col-md-9 px-0" type="text" name="obj_mtime" />
+				<input class="form-control col-8 md:col-9 px-0" type="text" name="obj_mtime" />
 			</div>
 		</div>
 	</td>
@@ -229,13 +229,13 @@
 <tr class="simple-search">
 	<td>&nbsp;</td>
 	<td>
-		<div class="form-check">
-			<input id="thisfolder" class="form-check-input" type="radio" name="search_sub:int" value="0" />
-			<label for="thisfolder" class="form-check-label">Search only in this folder</label>
+		<div>
+			<input id="thisfolder" class="check" type="radio" name="search_sub:int" value="0" />
+			<label for="thisfolder" class="form-label">Search only in this folder</label>
 		</div>
-		<div class="form-check">
-			<input id="subfolder" class="form-check-input" type="radio" name="search_sub:int" value="1" checked="checked" />
-			<label for="subfolder" class="form-check-label">Search all subfolders</label>
+		<div>
+			<input id="subfolder" class="check" type="radio" name="search_sub:int" value="1" checked="checked" />
+			<label for="subfolder" class="form-label">Search all subfolders</label>
 		</div>
 	</td>
 </tr>
@@ -244,12 +244,12 @@
 	<td>&nbsp;</td>
 	<td>
 		<div class="zmi-controls">
-			<input class="btn btn-primary" type="submit" name="btn_submit" value="Find" />
-			<div class="btn ml-3" >
+			<input class="btn-solid theme-primary" type="submit" name="btn_submit" value="Find" />
+			<div class="btn ms-3" >
 				<input id="searchtype"
 					onclick="$('.advanced-search-only').toggle()"
-					class="form-check-input" type="checkbox" name="searchtype" value="advanced" <dtml-if "searchtype=='advanced'"> checked="checked"</dtml-if> />
-				<label for="searchtype" class="form-check-label">Advanced Search</label>
+					class="check" type="checkbox" name="searchtype" value="advanced" <dtml-if "searchtype=='advanced'"> checked="checked"</dtml-if> />
+				<label for="searchtype" class="form-label">Advanced Search</label>
 			</div>
 		</div>
 	</td>

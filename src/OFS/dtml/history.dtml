@@ -57,7 +57,7 @@
 
         <dtml-in manage_change_history mapping>
           <tr>
-            <td class="zmi-object-check text-right">
+            <td class="zmi-object-check text-end">
               <input type="checkbox" value="&dtml-key;" name="keys:list">
             </td>
             <td class="zmi-object-id">
@@ -79,11 +79,11 @@
 
       </table>
 
-      <div class="zmi-controls form-group form-inline">
-        <input class="btn btn-primary" type="submit"
+      <div class="zmi-controls form-group d-flex flex-wrap">
+        <input class="btn-solid theme-primary" type="submit"
                name="manage_historyCopy:method"
                value="Copy to present"/>&nbsp;
-        <input class="btn btn-primary" type="submit"
+        <input class="btn-solid theme-primary" type="submit"
                name="manage_historicalComparison:method"
                value="Compare"/>
       </div>

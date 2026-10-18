@@ -16,11 +16,11 @@
 		<dtml-with getBindingAssignments>
 
 			<div class="form-group row">
-				<label for="context" class="form-label col-sm-3 col-md-2">Context</label>
-				<div class="col-sm-9 col-md-10">
+				<label for="context" class="form-label sm:col-3 md:col-2">Context</label>
+				<div class="sm:col-9 md:col-10">
 					<input id="context" class="form-control code" type="text" name="name_context" placeholder="context"
 						value="<dtml-var expr="getAssignedName('name_context', '')" html_quote>"/>
-					<small class="form-text text-muted">Recommended value: context<br/>
+					<small class="form-text fg-secondary">Recommended value: context<br/>
 						<em>
 							This is the object on which the script is being called, also known as the
 							&quot;acquisition parent&quot; of the script.  This <em>may</em> be the
@@ -32,11 +32,11 @@
 			</div>
 
 			<div class="form-group row">
-				<label for="container" class="form-label col-sm-3 col-md-2">Container</label>
-				<div class="col-sm-9 col-md-10">
+				<label for="container" class="form-label sm:col-3 md:col-2">Container</label>
+				<div class="sm:col-9 md:col-10">
 					<input id="container" class="form-control code" type="text" name="name_container" placeholder="container"
 						value="<dtml-var expr="getAssignedName('name_container', '')" html_quote>"/>
-					<small class="form-text text-muted">Recommended value: container<br/>
+					<small class="form-text fg-secondary">Recommended value: container<br/>
 						<em>
 							This is the <dtml-with expr="aq_inner.aq_parent">&dtml-meta_type;
 							"&dtml.missing.html_quote-title_or_id;"</dtml-with>, in which this
@@ -47,11 +47,11 @@
 			</div>
 
 			<div class="form-group row">
-				<label for="script" class="form-label col-sm-3 col-md-2">Script</label>
-				<div class="col-sm-9 col-md-10">
+				<label for="script" class="form-label sm:col-3 md:col-2">Script</label>
+				<div class="sm:col-9 md:col-10">
 					<input id="script" class="form-control code" type="text" name="name_m_self" placeholder="script"
 						value="<dtml-var expr="getAssignedName('name_m_self', '')" html_quote>"/>
-					<small class="form-text text-muted">Recommended value: script<br/>
+					<small class="form-text fg-secondary">Recommended value: script<br/>
 						<em>
 							This is the script object &quot;&dtml-title_or_id;&quot; itself.
 						</em>
@@ -60,11 +60,11 @@
 			</div>
 
 			<div class="form-group row">
-				<label for="namespace" class="form-label col-sm-3 col-md-2">Namespace</label>
-				<div class="col-sm-9 col-md-10">
+				<label for="namespace" class="form-label sm:col-3 md:col-2">Namespace</label>
+				<div class="sm:col-9 md:col-10">
 					<input id="namespace" class="form-control code" type="text" name="name_ns" placeholder="_"
 						value="<dtml-var expr="getAssignedName('name_ns', '')" html_quote>"/>
-					<small class="form-text text-muted">Recommended value:  _ (underscore character)<br/>
+					<small class="form-text fg-secondary">Recommended value:  _ (underscore character)<br/>
 						<em>
 							When the script is called from DTML, this is the caller's
 							DTML namespace, otherwise it is an empty namespace.
@@ -76,11 +76,11 @@
 
 
 			<div class="form-group row">
-				<label for="subpath" class="form-label col-sm-3 col-md-2">Subpath</label>
-				<div class="col-sm-9 col-md-10">
+				<label for="subpath" class="form-label sm:col-3 md:col-2">Subpath</label>
+				<div class="sm:col-9 md:col-10">
 					<input id="subpath" class="form-control code" type="text" name="name_subpath" placeholder="traverse_subpath"
 						value="<dtml-var expr="getAssignedName('name_subpath', '')" html_quote>"/>
-					<small class="form-text text-muted">Recommended value: traverse_subpath<br/>
+					<small class="form-text fg-secondary">Recommended value: traverse_subpath<br/>
 						<em>
 								When the script is published directly from a URL, this is the
 								portion of the URL path after the script's name, split at slash separators
@@ -92,7 +92,7 @@
 
 
 			<div class="zmi-controls mb-4">
-				<input class="btn btn-primary" type="submit" name="submit" value="Save Changes" />
+				<input class="btn-solid theme-primary" type="submit" name="submit" value="Save Changes" />
 			</div>
 
 		</form>

@@ -43,18 +43,20 @@ function addItem( elm, base_url ) {
 	}
 
 	// SHOW MODAL DIALOG
-	$('#zmi-modal').modal('show');
-	$('#zmi-modal').modal({ focus: true });
-	$('#zmi-modal .modal-body').attr('data-add_type', action);
+	var modal = document.getElementById('zmi-modal');
+	var modal_body = modal.querySelector('.dialog-body');
+	modal.showModal();
+	modal_body.dataset.add_type = action;
 	// Load Modal Form by AJAX
-	$('#zmi-modal .modal-body').load(modal_body_url, function(responseTxt, statusTxt, xhr) {
+	$(modal_body).load(modal_body_url, function(responseTxt, statusTxt, xhr) {
 		if(statusTxt == "error") {
+			modal.close();
 			window.location.href = url_full;
 				return;
 		}
 
 		//Modify Form Action for Modal Use
-		$( '#zmi-modal form' ).each( function() {
+		$(modal).find('form').each(function() {
 			var former_action = $( this ).attr( 'action' );
 			var modal_form_url = isURL(former_action) ? former_action : modal_form_base + former_action;
 			$( this ).attr( 'action', modal_form_url );
@@ -64,10 +66,10 @@ function addItem( elm, base_url ) {
 		fix_modern_modal_gui();
 	});
 	// Clean up Modal DOM on Close
-	$('#zmi-modal').on('hide.bs.modal', function (event) {
-		$('#zmi-modal .modal-header h2').remove();
-		$('#zmi-modal .modal-body').empty();
-	});
+	modal.addEventListener('close', function() {
+		modal.querySelector('.dialog-header h2')?.remove();
+		modal_body.replaceChildren();
+	}, {once: true});
 }
 
 
@@ -77,43 +79,43 @@ function fix_ancient_gui() {
 		return;
 	}
 	// WRAP FORM ELEMENT with fluid-container (if missing)
-    $('body>form,body>textarea,body>table,body>h2,body>h3,body>p,body.zmi-Generic-Setup-Tool>div:not(.modal)').wrapAll('<main class="container-fluid zmi-patch"></main>');
+	$('body>form,body>textarea,body>table,body>h2,body>h3,body>p,body.zmi-Generic-Setup-Tool>div:not(.dialog)').wrapAll('<main class="container-fluid zmi-patch"></main>');
 	// ADD BOOTSTRAP CLASSES
 	$('input[type="text"], input[type="file"], textarea, select').addClass('form-control zmi-patch');
-	$('input[type="submit"]').addClass('btn btn-primary zmi-patch');
+	$('input[type="submit"]').addClass('btn-solid theme-primary zmi-patch');
 	$('textarea[name*=":text"]').addClass('zmi-code');
 	$('table').addClass('table zmi-patch');
 }
 
 // [3] GUI FIX FOR MODAL DIALOG: Add Minimal Style Patches to Ancient Zope Forms
 function fix_ancient_modal_gui() {
-	if ( 0 === $('.modal-body main').length ) {
-		$('.modal-body>form,.modal-body>table,.modal-body>h2,.modal-body>h3,.modal-body>p,.modal-body>i.zmi-help-icon').wrapAll('<main class="container-fluid zmi-patch"></main>');
+	if ( 0 === $('.dialog-body main').length ) {
+		$('.dialog-body>form,.dialog-body>table,.dialog-body>h2,.dialog-body>h3,.dialog-body>p,.dialog-body>i.zmi-help-icon').wrapAll('<main class="container-fluid zmi-patch"></main>');
 		// ADD BOOTSTRAP CLASSES
-		$('.modal-body input[type="text"],.modal-body input[type="file"],.modal-body textarea,.modal-body select').addClass('form-control zmi-patch');
-		$('.modal-body input[type="submit"]').addClass('btn btn-primary zmi-patch');
-		$('.modal-body textarea[name*=":text"]').addClass('zmi-code');
-		$('.modal-body table').addClass('table zmi-patch');
+			$('.dialog-body input[type="text"],.dialog-body input[type="file"],.dialog-body textarea,.dialog-body select').addClass('form-control zmi-patch');
+			$('.dialog-body input[type="submit"]').addClass('btn-solid theme-primary zmi-patch');
+			$('.dialog-body textarea[name*=":text"]').addClass('zmi-code');
+			$('.dialog-body table').addClass('table zmi-patch');
 	}
 }
 
 function fix_modern_modal_gui() {
 	// Shift Title to Modal Header
-	$('#zmi-modal .modal-body h2').detach().prependTo('#zmi-modal .modal-header');
+	$('#zmi-modal .dialog-body h2').detach().prependTo('#zmi-modal .dialog-header');
 
 	// Aggregate multiple Help-Paragraphs
-	if ( $('#zmi-modal .modal-body p.form-help').length > 1) {
-		var help_text = $('#zmi-modal .modal-body p.form-help').text();
+	if ( $('#zmi-modal .dialog-body p.form-help').length > 1) {
+		var help_text = $('#zmi-modal .dialog-body p.form-help').text();
 		var help_text_html = '<p class="form-help">' + help_text +'</p>';
-		$('#zmi-modal .modal-body p.form-help').remove();
-		if ( 0 === $('.modal-body main').length ) {
-			$('#zmi-modal .modal-body').prepend(help_text_html);
+		$('#zmi-modal .dialog-body p.form-help').remove();
+		if ( 0 === $('.dialog-body main').length ) {
+			$('#zmi-modal .dialog-body').prepend(help_text_html);
 		} else {
-			$('#zmi-modal .modal-body main').prepend(help_text_html);
+			$('#zmi-modal .dialog-body main').prepend(help_text_html);
 		}
 	}
-	$('#zmi-modal .modal-body p.form-help').before('<i title="Help" class="zmi-help-icon fas fa-question-circle" onclick="$(\'#zmi-modal .form-help\').toggle();$(this).toggleClass(\'active\')"></i>');
-	$('#zmi-modal .modal-body p.form-help').hide();
+	$('#zmi-modal .dialog-body p.form-help').before('<i title="Help" class="zmi-help-icon fas fa-question-circle" onclick="$(\'#zmi-modal .form-help\').toggle();$(this).toggleClass(\'active\')"></i>');
+	$('#zmi-modal .dialog-body p.form-help').hide();
 }
 
 // +++++++++++++++++++++++++++++++
@@ -221,10 +223,6 @@ $(function() {
 	// EXECUTE FUNCTIONAL WORKAROUNDS
 	//  empty for the moment
 
-	if (!window.matchMedia || (window.matchMedia("(max-width: 767px)").matches)) {
-		$('.zmi header.navbar li.zmi-authenticated_user').tooltip({'placement':'bottom'});
-	}
-	
 	// EXPAND LONG ERROR ALERTS
 	if ($('main.container-fluid .alert pre').text().split(/\n/).length > 2) {
 		$('main.container-fluid .alert pre').addClass('alert_xl');

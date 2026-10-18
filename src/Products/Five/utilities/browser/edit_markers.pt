@@ -25,13 +25,13 @@
 
       <table class="table table-striped table-hover table-sm">
         <tr tal:repeat="interface view/getInterfaceNames">
-          <td class="zmi-object-check text-right">&nbsp;</td>
+          <td class="zmi-object-check text-end">&nbsp;</td>
           <td class="zmi-object-id"
               tal:content="interface/name">Interface Name</td>
         </tr>
 
         <tr tal:repeat="interface view/getDirectlyProvidedNames">
-          <td class="zmi-object-check text-right">
+          <td class="zmi-object-check text-end">
             <input type="checkbox" id="INTERFACE" name="remove:list"
                    tal:attributes="id interface/name;
                                    value interface/name"/>
@@ -41,9 +41,9 @@
         </tr>
 
         <tr tal:condition="view/getDirectlyProvidedNames">
-          <td class="zmi-object-check text-right">&nbsp;</td>
+          <td class="zmi-object-check text-end">&nbsp;</td>
           <td class="zmi-controls">
-            <input class="btn btn-primary" type="submit" name="SAVE"
+            <input class="btn-solid theme-primary" type="submit" name="SAVE"
                    value="Remove" i18n:attributes="value"/>
           </td>
         </tr>
@@ -55,7 +55,7 @@
 
       <table class="table table-striped table-hover table-sm">
         <tr tal:repeat="interface view/getAvailableInterfaceNames">
-          <td class="zmi-object-check text-right">
+          <td class="zmi-object-check text-end">
             <input type="checkbox" id="INTERFACE" name="add:list"
                    tal:attributes="id interface/name;
                                    value interface/name"/>
@@ -64,8 +64,8 @@
               tal:content="interface/name">Interface Name</td>
         </tr>
       </table>
-      <div class="zmi-controls form-group form-inline" tal:condition="view/getAvailableInterfaceNames">
-            <input class="btn btn-primary" type="submit" name="SAVE"
+      <div class="zmi-controls form-group" tal:condition="view/getAvailableInterfaceNames">
+            <input class="btn-solid theme-primary" type="submit" name="SAVE"
                    value="Add" i18n:attributes="value"/>
       </div>
     </form>

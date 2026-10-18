@@ -1,10 +1,10 @@
 <dtml-unless "'manage_menu' in REQUEST['URL']">
 
-<header class="navbar navbar-nav navbar-expand navbar-dark flex-row bd-navbar">
+<header class="navbar navbar-nav navbar-expand flex-row bd-navbar">
   <div id="toggle_tabs" class="collapsed"
        role="button"
-       data-toggle="collapse"
-       data-target="#tabs_items"
+       data-bs-toggle="collapse"
+       data-bs-target="#tabs_items"
        aria-controls="tabs_items" aria-expanded="false"
        aria-label="Toggle Tab-Navigation">
     <i class="fa fa-bars"></i>
@@ -13,16 +13,16 @@
      href="<dtml-var "REQUEST.getVirtualRoot()">/manage" target="_parent">
     <span class="product">ZOPE <dtml-var "ZopeVersion(major=1)"></span>
   </a>
-  <ul class="navbar-nav flex-row ml-sm-auto d-flex">
+  <ul class="navbar-nav flex-row sm:ms-auto d-flex">
 
     <dtml-let authuser="REQUEST.get('AUTHENTICATED_USER', 'not logged-in')">
-    <li id="zmi-authenticated_user" class="form-inline zmi-authenticated_user"
+    <li id="zmi-authenticated_user" class="d-flex flex-wrap zmi-authenticated_user"
         title="Logged in as: <dtml-var "_.str(authuser)">">
       <span class="zmi-label"><dtml-var "_.str(authuser)"></span>
     </li>
     </dtml-let>
 
-    <li id="toggle_menu" class="form-inline desktop hidden-xs"
+    <li id="toggle_menu" class="d-none sm:d-flex desktop"
         title="Show/Hide Tree Menu of the Navigation Context"
         data-title_inactive="STATUS INACTIVE: Tree Menu Button is only active on List Views. Navigate up a level to show the tree view again."
         data-is_folderish="<dtml-var "(manage_main != manage) and 1 or 0">">
@@ -32,7 +32,7 @@
       </a>
     </li>
 
-    <li class="form-inline zmi-cp">
+    <li class="d-flex flex-wrap zmi-cp">
       <a title="Control Panel"
          href="<dtml-var "REQUEST.getVirtualRoot()">/Control_Panel/manage_main" target="_self">
         <i class="fa fa-cog"></i>
@@ -40,9 +40,9 @@
       </a>
     </li>
 
-    <li class="form-inline zmi-addItemSelect">
+    <li class="d-flex flex-wrap zmi-addItemSelect">
       <form method="get" class="form-group">
-        <label for="addItemSelect" class="ml-2 sr-only">Select type to add</label>
+        <label for="addItemSelect" class="ms-2 visually-hidden">Select type to add</label>
         <select id="addItemSelect" name=":action"
           <dtml-if "aq_explicit"><dtml-if "hasattr(aq_explicit, 'filtered_meta_types')"
               >class="form-control-sm" title="Select type to add"
@@ -67,31 +67,24 @@
     </li>
   </ul>
 
-  <a href="manage_zmi_logout" title="Logout" class="ml-4">
+  <a href="manage_zmi_logout" title="Logout" class="ms-4">
     <i class="fas fa-sign-out-alt"></i>
   </a>
 
 </header>
 
 <!-- ZMI-MODAL DIALOG -->
-<div class="modal fade" id="zmi-modal" tabindex="-1" role="dialog"
-     aria-hidden="true">
-  <div class="modal-dialog" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <button type="button" class="close" data-dismiss="modal"
-                aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body">
-        ... Loading Form ...
-      </div>
-      <div class="modal-footer">
-          &nbsp;
-      </div>
-    </div>
+<dialog class="dialog" id="zmi-modal" aria-label="Add object">
+  <div class="dialog-header">
+    <button type="button" class="btn-close" data-bs-dismiss="dialog"
+            aria-label="Close"></button>
   </div>
-</div>
+  <div class="dialog-body">
+    ... Loading Form ...
+  </div>
+  <div class="dialog-footer">
+      &nbsp;
+  </div>
+</dialog>
 
 </dtml-unless>

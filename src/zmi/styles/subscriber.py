@@ -41,7 +41,7 @@ def css_paths(context):
     return (
         prepend_authentication_path(context, path)
         for path in (
-            '/++resource++zmi/bootstrap-4.6.0/bootstrap.min.css',
+            '/++resource++zmi/bootstrap-6.0.0/bootstrap.min.css',
             '/++resource++zmi/fontawesome-free-5.15.2/css/all.css',
             '/++resource++zmi/zmi_base.css',
         )
@@ -54,8 +54,8 @@ def js_paths(context):
     return (
         prepend_authentication_path(context, path)
         for path in (
-            '/++resource++zmi/jquery-3.5.1.min.js',
-            '/++resource++zmi/bootstrap-4.6.0/bootstrap.bundle.min.js',
+            '/++resource++zmi/jquery-4.0.0.min.js',
+            '/++resource++zmi/bootstrap-6.0.0/bootstrap.bundle.min.js',
             '/++resource++zmi/ace.ajax.org/ace.js',
             '/++resource++zmi/zmi_base.js',
             '/++resource++zmi/zmi.localstorage.api.js',

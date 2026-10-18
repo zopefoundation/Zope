@@ -7,9 +7,9 @@
 	<form action="manage_users" method="post" class="zmi-user">
 
 		<div class="form-group row">
-			<label for="name" class="form-label col-sm-3 col-md-2">Name</label>
-			<div class="col-sm-9 col-md-10">
-				<input class="form-control disabled text-muted"
+			<label for="name" class="form-label sm:col-3 md:col-2">Name</label>
+			<div class="sm:col-9 md:col-10">
+				<input class="form-control disabled fg-2"
 					disabled="disabled"
 					value="<dtml-var expr="user.name" html_quote>" />
 			 </div>
@@ -22,31 +22,31 @@
 		<dtml-else>
 
 		<div class="form-group row">
-			<label for="pw" class="form-label col-sm-3 col-md-2">New Password</label>
-			<div class="col-sm-9 col-md-10">
+			<label for="pw" class="form-label sm:col-3 md:col-2">New Password</label>
+			<div class="sm:col-9 md:col-10">
 				<input id="pw" class="form-control" type="password" name="password" value="password" />
 			</div>
 		</div>
 
 		<div class="form-group row">
-			<label for="confirm" class="form-label col-sm-3 col-md-2">(Confirm)</label>
-			<div class="col-sm-9 col-md-10">
+			<label for="confirm" class="form-label sm:col-3 md:col-2">(Confirm)</label>
+			<div class="sm:col-9 md:col-10">
 				<input id="confirm" class="form-control" type="password" name="confirm" value="pconfirm" />
 			</div>
 		</div>
 		</dtml-if>
 
 		<div class="form-group row">
-			<label for="domains" class="form-label col-sm-3 col-md-2">Domains</label>
-			<div class="col-sm-9 col-md-10">
+			<label for="domains" class="form-label sm:col-3 md:col-2">Domains</label>
+			<div class="sm:col-9 md:col-10">
 				<input id="domains" class="form-control" type="text" name="domains:tokens"
 					value="<dtml-if expr="user.domains"><dtml-in expr="user.domains">&dtml-sequence-item; </dtml-in></dtml-if>" />
 			</div>
 		</div>
 
 		<div class="form-group row">
-			<label for="roles" class="form-label col-sm-3 col-md-2">Roles</label>
-			<div class="col-sm-9 col-md-10">
+			<label for="roles" class="form-label sm:col-3 md:col-2">Roles</label>
+			<div class="sm:col-9 md:col-10">
 				<select id="roles" class="form-control col"
 					name="roles:list" size="5" multiple="multiple">
 					<dtml-in valid_roles>
@@ -67,7 +67,7 @@
 		</div>
 
 		<div class="zmi-controls">
-			<input class="btn btn-primary" type="submit" name="submit" value="Change" />
+			<input class="btn-solid theme-primary" type="submit" name="submit" value="Change" />
 		</div>
 
 	</form>
