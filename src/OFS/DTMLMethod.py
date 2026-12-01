@@ -442,14 +442,16 @@ default_dm_html = """\
 <!DOCTYPE html>
 <html>
   <head>
-    <title><dtml-var title_or_id></title>
+    <title><dtml-var title_or_id html_quote></title>
     <meta charset="utf-8" />
   </head>
   <body>
-    <h2><dtml-var title_or_id> <dtml-var document_title></h2>
+    <h2>
+      <dtml-var title_or_id html_quote> <dtml-var document_title html_quote>
+    </h2>
     <p>
     This is the <dtml-var document_id> Document
-    in the <dtml-var title_and_id> Folder.
+    in the <dtml-var title_and_id html_quote> Folder.
     </p>
   </body>
 </html>"""

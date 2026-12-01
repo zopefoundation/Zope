@@ -12,6 +12,9 @@ https://github.com/zopefoundation/Zope/blob/5.x/CHANGES.rst.
 6.4 (unreleased)
 ----------------
 
+- Prevent XSS by quoting object titles in the ZMI page header title field
+  and in the default content for newly-added DTML Documents and Methods.
+
 - Send no body with HEAD responses, also when the published object has no
   ``HEAD`` method of its own, like browser views.  Before, the WSGI server got
   the body of GET, and read and sent a streamed file completely, which blocked
