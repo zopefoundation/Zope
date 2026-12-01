@@ -117,11 +117,11 @@ default_dd_html = """\
 <!DOCTYPE html>
 <html>
   <head>
-    <title><dtml-var title_or_id></title>
+    <title><dtml-var title_or_id html_quote></title>
     <meta charset="utf-8" />
   </head>
   <body>
-    <h2><dtml-var title_or_id></h2>
+    <h2><dtml-var title_or_id html_quote></h2>
     <p>
     This is the <dtml-var id> Document.
     </p>
