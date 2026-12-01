@@ -19,6 +19,13 @@
 (files created from the 4.x branch but not necessarily in sync with it)
 
 
+## 6.4
+
+* [versions.cfg](releases/6.4/versions.cfg)
+* [versions-prod.cfg](releases/6.4/versions-prod.cfg)
+* [requirements-full.txt](releases/6.4/requirements-full.txt)
+* [constraints.txt](releases/6.4/constraints.txt)
+
 ## 6.3
 
 * [versions.cfg](releases/6.3/versions.cfg)
@@ -60,6 +67,13 @@
 * [versions-prod.cfg](releases/6.0b1/versions-prod.cfg)
 * [requirements-full.txt](releases/6.0b1/requirements-full.txt)
 * [constraints.txt](releases/6.0b1/constraints.txt)
+
+## 5.14.3
+
+* [versions.cfg](releases/5.14.3/versions.cfg)
+* [versions-prod.cfg](releases/5.14.3/versions-prod.cfg)
+* [requirements-full.txt](releases/5.14.3/requirements-full.txt)
+* [constraints.txt](releases/5.14.3/constraints.txt)
 
 ## 5.14.2
 
