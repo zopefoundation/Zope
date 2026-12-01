@@ -9,7 +9,7 @@ The change log for Zope 5 is at
 https://github.com/zopefoundation/Zope/blob/5.x/CHANGES.rst.
 
 
-6.4 (unreleased)
+6.4 (2026-12-01)
 ----------------
 
 - Make loading unresolvable objects from the ZODB safer by removing ``exec``.
