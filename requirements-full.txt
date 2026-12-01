@@ -1,4 +1,4 @@
-Zope==6.4
+-e git+https://github.com/zopefoundation/Zope.git@master#egg=Zope
 AccessControl==7.8
 Acquisition==6.4
 AuthEncoding==6.1

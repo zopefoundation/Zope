@@ -1,4 +1,3 @@
-Zope==6.4
 AccessControl==7.8
 Acquisition==6.4
 AuthEncoding==6.1
