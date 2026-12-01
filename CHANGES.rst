@@ -12,6 +12,8 @@ https://github.com/zopefoundation/Zope/blob/5.x/CHANGES.rst.
 6.4 (unreleased)
 ----------------
 
+- Make loading unresolvable objects from the ZODB safer by removing ``exec``.
+
 - Prevent XSS by quoting object titles in the ZMI page header title field
   and in the default content for newly-added DTML Documents and Methods.
 

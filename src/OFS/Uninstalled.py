@@ -58,10 +58,8 @@ def Broken(self, oid, pair):
             klass = broken_klasses[pair]
         else:
             module, klassname = pair
-            d = {'BrokenClass': BrokenClass}
-            exec("class %s(BrokenClass): ' '; __module__=%r" %
-                 (klassname, module), d)
-            klass = broken_klasses[pair] = d[klassname]
+            klass = type(klassname, (BrokenClass,), {'__module__': module})
+            broken_klasses[pair] = klass
             module = module.split('.')
             if len(module) > 2 and module[0] == 'Products':
                 klass.product_name = module[1]
