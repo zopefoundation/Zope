@@ -12,6 +12,8 @@ https://github.com/zopefoundation/Zope/blob/5.x/CHANGES.rst.
 6.5 (unreleased)
 ----------------
 
+- Update to newest compatible versions of dependencies.
+
 
 6.4 (2026-12-01)
 ----------------
