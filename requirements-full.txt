@@ -16,7 +16,7 @@ WSGIProxy2==0.5.1
 WebOb==1.8.11
 WebTest==3.0.7
 ZConfig==4.3
-ZODB==6.5
+ZODB==6.5.1
 Zope2==4.0
 beautifulsoup4==4.15.0
 cffi==2.1.1
@@ -28,7 +28,7 @@ pytz==2026.6
 roman==5.3.post0
 six==1.17.0
 soupsieve==2.10; python_version == '3.10'
-soupsieve==4.1.5; python_version > '3.10'
+soupsieve==4.1.6; python_version > '3.10'
 transaction==5.1
 waitress==3.0.2
 z3c.pt==5.2
@@ -46,17 +46,17 @@ zope.component==7.1
 zope.configuration==7.1
 zope.container==7.4
 zope.contentprovider==7.1
-zope.contenttype==6.0
+zope.contenttype==6.1
 zope.datetime==6.0
 zope.deferredimport==6.1.1
 zope.deprecation==6.1
 zope.dottedname==7.1
 zope.event==6.2
 zope.exceptions==6.1
-zope.filerepresentation==7.0
+zope.filerepresentation==7.1
 zope.globalrequest==3.1
 zope.hookable==8.4
-zope.i18n==6.0
+zope.i18n==6.1
 zope.i18nmessageid==8.4
 zope.interface==8.7
 zope.lifecycleevent==6.1
@@ -69,12 +69,12 @@ zope.publisher==8.1
 zope.schema==8.2
 zope.security==8.5
 zope.sequencesort==6.0
-zope.site==6.0
+zope.site==6.1
 zope.size==6.1
-zope.structuredtext==6.0
+zope.structuredtext==6.1
 zope.tal==6.1
 zope.tales==7.1
 zope.testbrowser==8.1
 zope.testing==6.2
-zope.traversing==6.0
+zope.traversing==6.1
 zope.viewlet==6.1
