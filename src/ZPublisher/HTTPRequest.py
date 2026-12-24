@@ -1490,8 +1490,11 @@ class ZopeFieldStorage(ValueAccessor):
             except Exception:
                 fpos = None
             if content_type == "multipart/form-data":
+                boundary = options.get("boundary")
+                if not boundary:
+                    raise BadRequest("multipart/form-data without boundary")
                 parts = MultipartParser(
-                    fp, options["boundary"],
+                    fp, boundary,
                     part_limit=FORM_PART_LIMIT,
                     mem_limit=FORM_MEMORY_LIMIT,
                     disk_limit=FORM_DISK_LIMIT,
