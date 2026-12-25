@@ -12,6 +12,10 @@ https://github.com/zopefoundation/Zope/blob/5.x/CHANGES.rst.
 6.5 (unreleased)
 ----------------
 
+- Raise ``BadRequest`` instead of ``KeyError`` for a ``multipart/form-data``
+  request without a ``boundary`` parameter.
+  (`#1314 <https://github.com/zopefoundation/Zope/issues/1314>`_)
+
 - Update to newest compatible versions of dependencies.
 
 

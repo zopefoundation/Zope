@@ -1048,6 +1048,16 @@ class HTTPRequestTests(unittest.TestCase, HTTPRequestFactoryMixin):
         with self.assertRaises(BadRequest):
             req.processInputs()
 
+    def test_processInputs_multipart_without_boundary(self):
+        # A multipart content type without a boundary parameter
+        # should raise a BadRequest, not a KeyError
+        s = BytesIO(TEST_FILE_DATA)
+        environ = self._makePostEnviron(body=TEST_FILE_DATA)
+        environ['CONTENT_TYPE'] = 'multipart/form-data'
+        req = self._makeOne(stdin=s, environ=environ)
+        with self.assertRaises(BadRequest):
+            req.processInputs()
+
     def test_processInputs_invalid_field_name(self):
         # Request fields with names that cannot be decoded should raise
         # a BadRequest
