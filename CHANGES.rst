@@ -18,6 +18,7 @@ https://github.com/zopefoundation/Zope/blob/5.x/CHANGES.rst.
 
 - Update to newest compatible versions of dependencies.
 
+- Added dark mode styles for the ZMI.
 
 6.4 (2026-12-01)
 ----------------
