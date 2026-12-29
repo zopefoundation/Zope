@@ -8,6 +8,10 @@ https://github.com/zopefoundation/Zope/blob/4.x/CHANGES.rst.
 The change log for Zope 5 is at
 https://github.com/zopefoundation/Zope/blob/5.x/CHANGES.rst.
 
+7.0 (unreleased)
+----------------
+
+- Update the ZMI to Bootstrap 6.0.0 and jQuery 4.1.0.
 
 6.5 (unreleased)
 ----------------
@@ -19,6 +23,7 @@ https://github.com/zopefoundation/Zope/blob/5.x/CHANGES.rst.
 - Update to newest compatible versions of dependencies.
 
 - Added dark mode styles for the ZMI.
+
 
 6.4 (2026-12-01)
 ----------------

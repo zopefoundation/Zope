@@ -13,11 +13,11 @@
     provided path.
   </p>
 
-  <form action="&dtml-URL0;" name="finderform" class="d-flex flex-wrap">
-    <label for="frompath" class="form-label me-3">Search path</label>
+  <form action="&dtml-URL0;" name="finderform" class="d-flex flex-wrap align-items-center">
+    <label for="frompath" class="form-label mb-0 me-3">Search path</label>
         <input type="text" name="frompath" id="frompath"
               value="&dtml.missing-frompath;"
-              class="form-control me-3" />
+              class="form-control w-auto me-3" />
         <input class="btn-solid theme-primary" type="submit" value="Go" />
   </form>
 
@@ -28,7 +28,7 @@
 
       <table class="table table-striped table-hover table-sm objectItems my-5">
 
-        <thead>
+        <thead class="thead-light">
           <th scope="col" class="zmi-object-check text-end">
             <input type="checkbox" id="checkAll" onclick="checkbox_all();" />
           </th>

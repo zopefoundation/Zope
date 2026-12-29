@@ -1,7 +1,7 @@
 <dtml-unless "'manage_menu' in REQUEST['URL']">
 
 <header class="navbar navbar-nav navbar-expand flex-row bd-navbar">
-  <div id="toggle_tabs" class="collapsed"
+  <div id="toggle_tabs"
        role="button"
        data-bs-toggle="collapse"
        data-bs-target="#tabs_items"
@@ -74,7 +74,8 @@
 </header>
 
 <!-- ZMI-MODAL DIALOG -->
-<dialog class="dialog" id="zmi-modal" aria-label="Add object">
+<dialog class="dialog" id="zmi-modal" aria-label="Add object"
+        tabindex="-1">
   <div class="dialog-header">
     <button type="button" class="btn-close" data-bs-dismiss="dialog"
             aria-label="Close"></button>

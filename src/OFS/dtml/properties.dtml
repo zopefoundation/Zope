@@ -12,7 +12,7 @@
 			</p>
 
 			<table class="table">
-				<thead>
+				<thead class="thead-light">
 					<tr class="table-sm">
 						<th scope="col">&nbsp;</th>
 						<th scope="col">Name</th>
@@ -170,7 +170,7 @@
 				To add a new property, enter a name, type and value for the new
 				property and click the <em>Add</em>-button.
 			</p>
-			<div class="form-group d-flex flex-wrap zmi-controls mt-2">
+			<div class="input-group d-flex flex-wrap zmi-controls mt-2">
 				<input type="text" placeholder="Name" title="Name" class="form-control" name="id:<dtml-var "REQUEST.charset.lower()=='utf-8' and 'UTF-8:' or ''">string" value="" />
 				<select name="type" title="Data Type"placeholder="Type" class="form-control">
 					<option>boolean</option>

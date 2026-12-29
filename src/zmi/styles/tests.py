@@ -61,7 +61,7 @@ class SubscriberTests(Testing.ZopeTestCase.FunctionalTestCase):
             self.assertIn(f'src="{self.resources_base_path}{path}"', body)
         jquery_path = (
             f'{self.resources_base_path}'
-            '/++resource++zmi/jquery-4.0.0.min.js'
+            '/++resource++zmi/jquery-4.1.0.min.js'
         )
         self.assertIn(f'<script src="{jquery_path}"></script>', body)
         bundle_path = (

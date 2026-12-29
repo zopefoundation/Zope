@@ -46,6 +46,7 @@ function addItem( elm, base_url ) {
 	var modal = document.getElementById('zmi-modal');
 	var modal_body = modal.querySelector('.dialog-body');
 	modal.showModal();
+	modal.focus(); // no focus ring on the close button
 	modal_body.dataset.add_type = action;
 	// Load Modal Form by AJAX
 	$(modal_body).load(modal_body_url, function(responseTxt, statusTxt, xhr) {

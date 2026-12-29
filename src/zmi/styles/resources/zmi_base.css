@@ -3,6 +3,437 @@
 
 /* ZOPE 4+ Base Styles */
 
+/* The ZMI dark mode below inverts a light page, so Bootstrap must stay light */
+:root {
+	color-scheme: light;
+}
+
+/* BOOTSTRAP 6 DEFAULTS ADJUSTED TO THE ZMI DESIGN (formerly Bootstrap 4.6) */
+
+/* Bootstrap's design tokens are unlayered, so these have to be unlayered too */
+:root {
+	--bs-fg-body: #212529;
+	--bs-border-color: #dee2e6;
+	--bs-link-color: #007bff;
+	--bs-link-hover-color: #0056b3;
+	--bs-radius-5: .25rem;
+	--bs-radius-7: .3rem;
+}
+
+/* Spacing utilities with the former scale. Bootstrap 6 hardcodes smaller
+   values in its utilities layer, which only unlayered rules override.
+   !important as in Bootstrap 4. */
+.mb-2 { margin-bottom: .5rem !important; }
+.mb-4 { margin-bottom: 1.5rem !important; }
+.mb-5 { margin-bottom: 3rem !important; }
+.me-2 { margin-right: .5rem !important; }
+.me-3 { margin-right: 1rem !important; }
+.ms-2 { margin-left: .5rem !important; }
+.ms-3 { margin-left: 1rem !important; }
+.ms-4 { margin-left: 1.5rem !important; }
+.mt-2 { margin-top: .5rem !important; }
+.mt-3 { margin-top: 1rem !important; }
+.mt-4 { margin-top: 1.5rem !important; }
+.mt-5 { margin-top: 3rem !important; }
+.mx-3 { margin-inline: 1rem !important; }
+.my-3 { margin-block: 1rem !important; }
+.my-5 { margin-block: 3rem !important; }
+.p-3 { padding: 1rem !important; }
+.pe-3 { padding-right: 1rem !important; }
+.ps-3 { padding-left: 1rem !important; }
+.pt-4 { padding-top: 1.5rem !important; }
+.px-4 { padding-inline: 1.5rem !important; }
+
+/* The tabs collapse on small screens only; .collapse is a Bootstrap utility */
+.zmi nav#tabs {
+	/* Bootstrap 6 makes navbars size containers, which breaks max-content */
+	container-type: normal;
+}
+.zmi a.btn-solid.theme-secondary {
+	color: #fff;
+}
+#menu_buttons button[data-bs-toggle="menu"] {
+	min-height: 0;
+	padding: 0;
+	vertical-align: top;
+}
+#menu_buttons .menu {
+	top: 42px !important; /* below the button bar, not below the button */
+	row-gap: 0;
+}
+#menu_buttons .menu .menu-divider {
+	opacity: 0;
+}
+header.navbar ul.navbar-nav li.zmi-addItemSelect {
+	align-items: center;
+}
+header.navbar ul.navbar-nav li.zmi-addItemSelect form.form-group {
+	margin-bottom: 0;
+}
+header.navbar {
+	justify-content: flex-start;
+}
+#zmi-modal {
+	margin-top: 1.75rem;
+}
+#zmi-modal:focus {
+	outline: none;
+}
+#zmi-modal::backdrop {
+	backdrop-filter: none;
+}
+#zmi-modal .btn-close {
+	all: unset;
+	margin-left: auto;
+	cursor: pointer;
+	font-size: 1.5rem;
+	font-weight: 700;
+	line-height: 1;
+	opacity: .5;
+}
+#zmi-modal .btn-close:hover {
+	opacity: .75;
+}
+#zmi-modal .btn-close:focus-visible {
+	outline: auto;
+}
+#zmi-modal .btn-close::before {
+	content: "\00d7";
+}
+@media (min-width: 576px) {
+	#zmi-modal {
+		width: fit-content;
+	}
+}
+@media (min-width: 768px) {
+	#tabs_items.collapse {
+		display: flex;
+		block-size: auto;
+		overflow: visible;
+	}
+}
+
+/* Bootstrap's "custom" layer overrides its components, but not its utilities.
+   The unlayered rules further down override both. */
+@layer custom {
+	/* TYPOGRAPHY */
+	a {
+		text-decoration: none;
+	}
+	a:hover {
+		color: #0056b3;
+	}
+	h1, h2, h3, h4, h5, h6 {
+		font-weight: 500;
+		line-height: 1.2;
+	}
+	code {
+		padding: 0;
+		background: none;
+		color: #e83e8c;
+		font-size: 87.5%;
+	}
+	hr {
+		margin: 1rem 0;
+		border: 0;
+		border-top: 1px solid rgba(0, 0, 0, .1);
+		opacity: 1;
+	}
+
+	/* FORMS */
+	label,
+	.form-label {
+		display: inline-block;
+		margin-bottom: .5rem;
+		font-size: inherit;
+		font-weight: 400;
+		line-height: 1.5;
+	}
+	.form-group {
+		display: block;
+		margin-bottom: 1rem;
+	}
+	.form-group.row,
+	.form-group.d-flex {
+		display: flex;
+	}
+	/* Column gutters as in Bootstrap 4: padding instead of gap */
+	.form-group {
+		gap: 0;
+	}
+	.form-group.row {
+		--bs-gutter-x: 0px;
+		--bs-gutter-y: 0px;
+		margin-inline: -15px;
+	}
+	.form-group.row > * {
+		padding-inline: 15px;
+	}
+	.form-text {
+		display: block;
+		margin-top: .25rem;
+		font-size: inherit;
+		color: inherit;
+	}
+	small,
+	.small {
+		font-size: 80%;
+	}
+	small.form-text {
+		font-size: 80%;
+	}
+	.form-control {
+		border-color: #ced4da;
+		box-shadow: none;
+		color: #495057;
+	}
+	.form-control:disabled,
+	.form-control[readonly] {
+		background-color: #e9ecef;
+	}
+	input.check {
+		all: revert;
+		margin-right: .25rem;
+	}
+	input.check::before,
+	input.check::after {
+		content: none;
+	}
+	input.check + label {
+		margin-bottom: 0;
+	}
+	.form-check {
+		position: relative;
+		padding-left: 1.25rem;
+	}
+	.form-check-input {
+		position: absolute;
+		margin: .3rem 0 0 -1.25rem;
+	}
+	.form-check-label {
+		margin-bottom: 0;
+	}
+	#mod.form-control {
+		flex: 0 0 25%;
+	}
+
+	/* BUTTONS */
+	.btn-outline.theme-secondary {
+		color: #6c757d;
+		border-color: #6c757d;
+	}
+	.btn-outline.theme-secondary:hover,
+	.btn-solid.theme-secondary {
+		background: #6c757d;
+		border-color: #6c757d;
+		color: #fff;
+	}
+	.btn-solid.theme-secondary:hover {
+		background: #5a6268;
+		color: #fff;
+	}
+
+	/* TABLES */
+	.table {
+		--bs-table-bg: transparent;
+		margin-bottom: 1rem;
+	}
+	.table > :not(caption) > * > * {
+		padding: .75rem;
+		background-color: transparent;
+		box-shadow: none;
+		border-block-width: 1px 0;
+		border-block-style: solid;
+		border-color: #dee2e6;
+	}
+	.table-sm > :not(caption) > * > *,
+	.table tr.table-sm > * {
+		padding: .3rem;
+	}
+	.table > thead > tr > * {
+		vertical-align: bottom;
+		border-bottom-width: 2px;
+	}
+	.table-bordered > :not(caption) > * > * {
+		border: 1px solid #dee2e6;
+	}
+	.table-borderless > :not(caption) > * > * {
+		border: 0;
+	}
+	.table-striped > tbody > tr:nth-of-type(odd) {
+		background-color: rgba(0, 0, 0, .025);
+	}
+	.table-hover > tbody > tr:hover {
+		background-color: rgba(0, 0, 0, .05);
+	}
+	.thead-light > tr > * {
+		color: #495057;
+	}
+	.table > thead.thead-light > tr > * {
+		background-color: #e9ecef;
+	}
+
+	/* NAVIGATION */
+	.navbar {
+		min-height: 0;
+		padding: .5rem 1rem;
+		flex-wrap: wrap;
+		justify-content: space-between;
+	}
+	.navbar-nav {
+		flex-direction: row;
+		gap: 0;
+	}
+	.navbar-brand {
+		margin-right: 1rem;
+		padding-block: .3125rem;
+	}
+	.nav {
+		gap: 0;
+		margin-bottom: 0;
+		padding-left: 0;
+		list-style: none;
+	}
+	.nav-tabs {
+		box-shadow: none;
+		border-bottom: 1px solid #dee2e6;
+	}
+	.nav-tabs .nav-link {
+		display: block;
+		margin-bottom: -1px;
+		border: 1px solid transparent;
+		border-radius: .25rem .25rem 0 0;
+		font-weight: 400;
+		line-height: 1.5;
+	}
+	.nav-tabs .nav-link:hover {
+		border-color: #e9ecef #e9ecef #dee2e6;
+	}
+	#tabs_items {
+		flex-basis: 100%;
+	}
+	@media (min-width: 768px) {
+		#tabs_items {
+			flex-basis: calc(100% + 2rem);
+			margin-inline: -1rem;
+		}
+	}
+	.zmi-controls .input-group > * {
+		margin-inline-start: 0;
+		border-radius: .25rem;
+	}
+	header.navbar {
+		align-items: center;
+	}
+	header .form-control-sm {
+		min-height: 0;
+		height: calc(1.5em + .5rem + 2px);
+		padding: .25rem .5rem;
+	}
+	.breadcrumb {
+		gap: 0;
+		margin: 0 0 1rem;
+		padding: .75rem 1rem;
+	}
+	.breadcrumb-item {
+		display: block;
+	}
+
+	/* COMPONENTS */
+	.alert {
+		display: block;
+		padding: .75rem 1.25rem;
+		border-radius: .25rem;
+	}
+	.alert.theme-info, .alert-info {
+		color: #0c5460;
+		background-color: #d1ecf1;
+		border-color: #bee5eb;
+	}
+	.alert.theme-success, .alert-success {
+		color: #155724;
+		background-color: #d4edda;
+		border-color: #c3e6cb;
+	}
+	.alert.theme-warning, .alert-warning {
+		color: #856404;
+		background-color: #fff3cd;
+		border-color: #ffeeba;
+	}
+	.alert.theme-danger, .alert-danger {
+		color: #721c24;
+		background-color: #f8d7da;
+		border-color: #f5c6cb;
+	}
+	.alert-secondary {
+		background-color: #e2e3e5;
+		border-color: #d6d8db;
+		color: #383d41;
+	}
+	.list-group {
+		padding-left: 0;
+	}
+	.list-group-item {
+		display: block;
+		padding: .75rem 1.25rem;
+	}
+
+	/* BOOTSTRAP 4 CLASSES STILL USED BY ADD-ON PRODUCTS */
+	.btn {
+		display: inline-block;
+		padding: .375rem .75rem;
+		border: 1px solid transparent;
+		border-radius: .25rem;
+		background: transparent;
+		line-height: 1.5;
+	}
+	.btn-secondary {
+		background: #6c757d;
+		border-color: #6c757d;
+		color: #fff;
+	}
+	.text-muted {
+		color: #6c757d;
+	}
+	.text-right {
+		text-align: right;
+	}
+	.col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
+	.col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12,
+	.col-md-1, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6,
+	.col-md-7, .col-md-8, .col-md-9, .col-md-10, .col-md-11, .col-md-12 {
+		padding-inline: 0;
+	}
+	@media (min-width: 576px) {
+		.col-sm-1 { flex: 0 0 auto; width: 8.333%; }
+		.col-sm-2 { flex: 0 0 auto; width: 16.667%; }
+		.col-sm-3 { flex: 0 0 auto; width: 25%; }
+		.col-sm-4 { flex: 0 0 auto; width: 33.333%; }
+		.col-sm-5 { flex: 0 0 auto; width: 41.667%; }
+		.col-sm-6 { flex: 0 0 auto; width: 50%; }
+		.col-sm-7 { flex: 0 0 auto; width: 58.333%; }
+		.col-sm-8 { flex: 0 0 auto; width: 66.667%; }
+		.col-sm-9 { flex: 0 0 auto; width: 75%; }
+		.col-sm-10 { flex: 0 0 auto; width: 83.333%; }
+		.col-sm-11 { flex: 0 0 auto; width: 91.667%; }
+		.col-sm-12 { flex: 0 0 auto; width: 100%; }
+	}
+	@media (min-width: 768px) {
+		.col-md-1 { flex: 0 0 auto; width: 8.333%; }
+		.col-md-2 { flex: 0 0 auto; width: 16.667%; }
+		.col-md-3 { flex: 0 0 auto; width: 25%; }
+		.col-md-4 { flex: 0 0 auto; width: 33.333%; }
+		.col-md-5 { flex: 0 0 auto; width: 41.667%; }
+		.col-md-6 { flex: 0 0 auto; width: 50%; }
+		.col-md-7 { flex: 0 0 auto; width: 58.333%; }
+		.col-md-8 { flex: 0 0 auto; width: 66.667%; }
+		.col-md-9 { flex: 0 0 auto; width: 75%; }
+		.col-md-10 { flex: 0 0 auto; width: 83.333%; }
+		.col-md-11 { flex: 0 0 auto; width: 91.667%; }
+		.col-md-12 { flex: 0 0 auto; width: 100%; }
+	}
+}
+
 body.zmi {
 	font-family: "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
 }
@@ -103,12 +534,14 @@ a:hover {
 .zmi .zmi-controls .btn-solid.theme-primary,
 .zmi a.btn-solid.theme-primary,
 .zmi input.btn-solid.theme-primary,
+.zmi .btn.btn-primary,
 .zmi .btn-solid.theme-primary:not(:disabled):active {
   background-color:white !important;
   color:#6c757d;
   border-color:#6c757d;
 }
 .zmi-controls .btn-solid.theme-primary:hover,
+.zmi .btn.btn-primary:hover,
 input.btn-solid.theme-primary:hover {
   background-color:#e9ecef !important;
 }
@@ -354,6 +787,11 @@ form.zmi-upload {
 		white-space:nowrap;
 	}
 }
+@media (min-width: 769px) {
+	.zmi.zmi-manage_access form[action='manage_reportUserPermissions'] label {
+		margin-bottom: 0;
+	}
+}
 @media (max-width: 768px) {
 	.zmi.zmi-manage_access form[action='manage_reportUserPermissions'] .form-group.row.d-flex input,
 	.zmi.zmi-manage_access form[action='manage_reportUserPermissions'] .form-group.row.d-flex label  {
@@ -488,6 +926,13 @@ td.zmi-rolename-check:hover {
 .zmi-userlist .list-group .list-group-item input.check {
 	margin-top:.4rem;
 }
+.zmi-controls .btn input.check {
+	margin-left: -1.25rem;
+}
+.zmi-userlist .list-group .list-group-item input.check {
+	position: absolute;
+	margin-left: -1.25rem;
+}
 .zmi-userlist .list-group .list-group-item i.fa-user {
 	margin-right:0.15rem;
 }
@@ -571,6 +1016,25 @@ table.main-table td img {
 	color:silver;
 	height:42px;
 }
+#menu_buttons button[data-bs-toggle="menu"] {
+	background: transparent;
+	border: 0;
+	color: silver;
+}
+#menu_buttons button[data-bs-toggle="menu"]::after {
+	content: "";
+	display: inline-block;
+	margin-left: .255em;
+	vertical-align: .255em;
+	border-top: .3em solid;
+	border-inline: .3em solid transparent;
+}
+#menu_buttons .menu .menu-item {
+	display: block;
+	padding: 0;
+	background: none;
+	font-size: 14px;
+}
 #menu_buttons button[data-bs-toggle="menu"]:hover,
 #menu_buttons button[data-bs-toggle="menu"][aria-expanded="true"] {
 	color:white;
@@ -649,7 +1113,7 @@ div#menu_tree i.icon.icon-collapse-alt:focus {
 /* HEADER BAR */
 header.navbar {
 	background: black;
-	padding: .25rem 1rem;
+	padding: 0 1rem;
 	height:42px;
 }
 header .navbar-brand {
@@ -738,13 +1202,13 @@ header.navbar ul.navbar-nav li.zmi-addItemSelect select.form-control-sm:not([dis
 		display:inline-block;
 		cursor:pointer;
 	}
-	header.navbar #toggle_tabs:not(.collapsed) {
+	header.navbar #toggle_tabs[aria-expanded="true"] {
 		background: #e9ecef;
 		margin-left: -16px;
 		padding-left: 19px;
 		color: black;
 	}
-	header.navbar #toggle_tabs:not(.collapsed) i.fa.fa-bars:before {
+	header.navbar #toggle_tabs[aria-expanded="true"] i.fa.fa-bars:before {
 		content:"\f00d" !important;
 	}
 	.zmi nav[role="navigation"] {

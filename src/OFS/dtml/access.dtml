@@ -20,10 +20,10 @@
   </p>
 
   <form action="manage_reportUserPermissions" method="get" class="mb-4">
-    <div class="form-group row d-flex flex-wrap">
-      <label for="username" class="sm:col-3 md:col-2">Username:</label>
-      <div class="sm:col-9 md:col-10">
-        <input class="form-control me-3" type="text" id="username" name="user"
+    <div class="form-group row d-flex flex-wrap align-items-center">
+      <label for="username" class="sm:col-3 md:col-2 d-flex justify-content-center">Username:</label>
+      <div class="sm:col-9 md:col-10 d-flex flex-wrap align-items-center gap-2">
+        <input class="form-control w-auto me-3" type="text" id="username" name="user"
           required="required" placeholder="Enter name of user ..." />
         <input type="submit"
           class="btn-solid theme-primary mr-sm-2"

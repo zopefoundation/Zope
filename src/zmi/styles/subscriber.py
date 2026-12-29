@@ -54,7 +54,7 @@ def js_paths(context):
     return (
         prepend_authentication_path(context, path)
         for path in (
-            '/++resource++zmi/jquery-4.0.0.min.js',
+            '/++resource++zmi/jquery-4.1.0.min.js',
             '/++resource++zmi/bootstrap-6.0.0/bootstrap.bundle.min.js',
             '/++resource++zmi/ace.ajax.org/ace.js',
             '/++resource++zmi/zmi_base.js',

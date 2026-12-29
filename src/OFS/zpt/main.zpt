@@ -18,7 +18,7 @@
 
     <tal:not-empty condition="obs">
       <table class="table table-striped table-hover table-sm objectItems" tal:condition="obs">
-        <thead tal:attributes="class python:' sorted_%s'%(request.get('rkey',''))">
+        <thead class="thead-light" tal:attributes="class python:'thead-light sorted_%s'%(request.get('rkey',''))">
           <tr>
             <th scope="col" class="zmi-object-check text-end">
               <input type="checkbox" id="checkAll" onclick="checkbox_all();" />
