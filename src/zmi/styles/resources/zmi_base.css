@@ -996,3 +996,61 @@ header.navbar select.form-control-sm,
 		}
 	}
 */
+
+/* ++++++++++++++++++++++++++++++++++++++++++++++++++ */
+/* Dark mode styles */
+/* ++++++++++++++++++++++++++++++++++++++++++++++++++ */
+@media (prefers-color-scheme: dark) {
+	html {
+		filter: invert(.875) hue-rotate(180deg);
+		/* Revoke filter for iframes and some main elements */
+		iframe {
+			filter: invert(1) hue-rotate(180deg) contrast(125%);
+		}
+		main { 
+			img, video, [style*='background-image'], 
+			pre.zmi-log, .zmi-traceback {
+				filter: invert(1) hue-rotate(180deg) contrast(125%);
+			}
+			.card.active {
+				border-color: rgb(0 0 0 / 40%);
+			}
+		}
+		/* Contrast Tabs Nav */
+		body.zmi {
+			> header,
+			> header *,
+			> main #menu_buttons {
+				background:#b3c1c9 !important;
+				color:#0000008c !important;
+				ul.navbar-nav li {
+					border-right-color: #00000040;
+				}
+			}
+			> header select option {
+				background:#475258  !important;
+				color:#d1dbe0 !important;
+			}
+			nav .nav-tabs { 
+				border-bottom-color: #999;
+				.nav-link {
+					&.active {
+						border-color: #999 #999 white;
+						&:hover {
+							border-bottom-color: transparent;
+						}
+					}
+					&:focus, 
+					&:hover {
+						border-color: #bbb #bbb #999;
+						
+					}
+				}
+			}
+			.modal-backdrop.show {
+				opacity: .7 !important;
+				background-color: #b3c1c9 !important;
+			}
+		}
+	}
+}

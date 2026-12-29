@@ -9,7 +9,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
 </dtml-let>
 
-<title><dtml-if title_or_id><dtml-var title_or_id><dtml-else>Zope</dtml-if></title>
+<title><dtml-if title_or_id>&dtml-title_or_id;<dtml-else>Zope</dtml-if></title>
 
 <dtml-in css_urls>
 	<link rel="stylesheet" type="text/css" href="&dtml-sequence-item;" />
