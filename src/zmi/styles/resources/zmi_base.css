@@ -777,19 +777,23 @@ form.zmi-upload {
 	padding: 0.75rem 1rem;
 }
 .zmi form#objectItems .zmi-controls .input-group select {
-  max-width: 4rem;
+	max-width: 4rem;
 }
 @media (max-width: 768px) {
-    .zmi.zmi-Folder-Ordered form#objectItems .zmi-controls {
-      height: 7rem;
-    }
-   .zmi form#objectItems .zmi-controls > .input-group {
-    width:100%;
-    display:block;
-   }
-   .zmi form#objectItems .zmi-controls .input-group .input-group {
-    margin-top:.5rem; 
-  }
+	.zmi.zmi-Folder-Ordered form#objectItems .zmi-controls {
+		height: 7rem;
+	}
+	.zmi form#objectItems .zmi-controls > .input-group {
+		width:100%;
+		display:block;
+	}
+	.zmi form#objectItems .zmi-controls .input-group .input-group {
+		margin-top:.5rem; 
+	}
+}
+.zmi .zmi-controls:not(:has(.input-group)) .btn:not(:last-child),
+.zmi .zmi-controls:not(:has(.input-group)) .btn-solid:not(:last-child) {
+	margin-right: 0.25rem;
 }
 @media (min-width: 960px) {
 	.zmi.zmi-manage_interfaces .zmi-controls > input.btn-solid,
