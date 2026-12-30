@@ -21,14 +21,14 @@
 
   <form action="manage_reportUserPermissions" method="get" class="mb-4">
     <div class="form-group row d-flex flex-wrap align-items-center">
-      <label for="username" class="sm:col-3 md:col-2 d-flex justify-content-center">Username:</label>
+      <label for="username" class="sm:col-3 md:col-2 sm:d-flex sm:justify-content-center">Username:</label>
       <div class="sm:col-9 md:col-10 d-flex flex-wrap align-items-center gap-2">
         <input class="form-control w-auto me-3" type="text" id="username" name="user"
           required="required" placeholder="Enter name of user ..." />
         <input type="submit"
-          class="btn-solid theme-primary mr-sm-2"
-          title="Show user permissions and roles in the context of the current object"
-          value="Show permissions" />
+              class="btn-solid theme-primary me-3"
+              title="Show user permissions and roles in the context of the current object"
+              value="Show permissions" />
         <input type="button"
           class="btn-solid theme-primary me-3"
           title="Add a New Local Role for the entered or any other User Name"
@@ -83,7 +83,8 @@
 
     <dtml-with "_.namespace(valid_roles=roles)">
       <form action="manage_changePermissions" method="post">
-        <table id="table-permissions" class="table table-hover table-bordered table-responsive-sm">
+        <div class="sm:table-responsive zmi-table-bleed">
+        <table id="table-permissions" class="table table-hover table-bordered">
           <thead>
             <tr>
               <th scope="col" colspan="2" class="zmi-table-head-permisions">
@@ -147,6 +148,7 @@ Permission: &dtml-permission_title;"
 
           </tbody>
         </table>
+        </div>
 
         <div class="zmi-controls">
           <input type="submit" class="btn-solid theme-primary" name="submit"

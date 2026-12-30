@@ -68,10 +68,10 @@
 
 		<div class="col-6 text-end pt-4 mt-2">
 			<input type="hidden" name="expand:int:default" value="0" />
-			<div class="form-field">
+			<div class="d-flex justify-content-end align-items-center gap-1">
 				<input id="expand" class="check" type="checkbox" value="1" name="expand:int"
 					tal:attributes="checked request/expand | context/expand" />
-				<label for="expand"
+				<label for="expand" class="mb-0"
 					title="Caution: Any metal-macros that you use will be expanded in your template's source"
 					>Expand&nbsp;macros when editing</label>
 			</div>
@@ -99,7 +99,7 @@
 		<input type="file" name="file" class="form-control" id="file-data" aria-label="Choose a file to upload" />
 		<input id="encoding" type="text" title="Encoding"
 			class="form-control fg-warning"
-			style="width:5rem;border-radius:0;text-align:center"
+			style="flex:none;width:5rem;border-radius:0;text-align:center"
 			name="encoding" value="utf-8" placeholder="utf-8" />
 		<div class="input-group-btn">
 			<input class="btn-outline theme-secondary" type="submit" value="Upload File" />

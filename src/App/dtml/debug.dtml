@@ -18,7 +18,7 @@
   </p>
 
   <h3>Top 100 reference counts</h3>
-  <select name="foo" size="10" class="form-control my-3">
+  <select name="foo" size="10" class="form-control my-3 font-monospace fs-sm">
     <dtml-in "refcount(100)">
       <option>&dtml-sequence-item;: &dtml-sequence-key;</option>
     </dtml-in>
@@ -50,7 +50,7 @@
   </dtml-let>
 
   <div class="zmi-controls row border-top border-bottom p-3 bg-1">
-    <form action="&dtml-URL;" method="GET" class="form-group d-flex flex-wrap p-0 m-0">
+    <form action="&dtml-URL;" method="GET" class="form-group d-flex flex-wrap align-items-center p-0 m-0">
       <button class="btn-solid theme-primary me-3"
         onclick="window.location.href='&dtml-URL;?update_snapshot=1';"
       >Update Snapshot</button>
@@ -64,9 +64,9 @@
             onclick="window.location.href='&dtml-URL;';"
           >Refresh</button>
         </form>
-        <form action="&dtml-URL;" method="GET" class="form-group d-flex flex-wrap p-0 m-0">
-          <label for="debug_auto_reload" class="mx-3">Auto refresh interval (seconds):</label>
-          <input class="form-control me-3" type="text" id="debug_auto_reload" name="debug_auto_reload" size="3" value="10" />
+        <form action="&dtml-URL;" method="GET" class="form-group d-flex flex-wrap align-items-center p-0 m-0">
+          <label for="debug_auto_reload" class="mx-3 mb-0">Auto refresh interval (seconds):</label>
+          <input class="form-control w-auto me-3" type="text" id="debug_auto_reload" name="debug_auto_reload" size="3" value="10" />
           <input class="btn-solid theme-primary" type="submit" value="Start auto refresh" />
         </form>
       </dtml-if>

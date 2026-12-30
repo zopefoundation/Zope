@@ -104,6 +104,22 @@ header.navbar {
 	#zmi-modal {
 		width: fit-content;
 	}
+	/* must be unlayered to win against Bootstrap's .d-none */
+	.d-sm-block {
+		display: block;
+	}
+	/* column widths of inputs outside of a row */
+	.form-control.sm\:col-2 {
+		width: 16.667%;
+	}
+	.form-control.sm\:col-6 {
+		width: 50%;
+	}
+}
+@media (min-width: 768px) {
+	.form-control.md\:col-3 {
+		width: 25%;
+	}
 }
 @media (min-width: 768px) {
 	#tabs_items.collapse {
@@ -141,13 +157,16 @@ header.navbar {
 	}
 
 	/* FORMS */
-	label,
-	.form-label {
+	/* not `.form-label`: add-ons use it on table cells, too */
+	label {
 		display: inline-block;
 		margin-bottom: .5rem;
 		font-size: inherit;
 		font-weight: 400;
 		line-height: 1.5;
+	}
+	th.form-label {
+		font-weight: bold;
 	}
 	.form-group {
 		display: block;
@@ -166,8 +185,13 @@ header.navbar {
 		--bs-gutter-y: 0px;
 		margin-inline: -15px;
 	}
-	.form-group.row > * {
+	.form-group.row > [class*="col"] {
 		padding-inline: 15px;
+	}
+	/* Bootstrap 6 stretches every child of a row, not only the columns */
+	.row > :not([class*="col"]) {
+		width: auto;
+		flex-shrink: 1;
 	}
 	.form-text {
 		display: block;
@@ -392,11 +416,51 @@ header.navbar {
 		border-color: #6c757d;
 		color: #fff;
 	}
-	.text-muted {
+	.text-muted,
+	.text-secondary {
 		color: #6c757d;
+	}
+	.text-primary { color: #007bff; }
+	.text-success { color: #28a745; }
+	.text-danger { color: #dc3545; }
+	.text-warning { color: #ffc107; }
+	.text-dark { color: #343a40; }
+	.lead {
+		font-size: 1.25rem;
+		font-weight: 300;
+	}
+	.btn-light {
+		background: #f8f9fa;
+		border-color: #f8f9fa;
+		color: #212529;
+	}
+	.btn-outline-secondary {
+		border-color: #6c757d;
+		color: #6c757d;
+	}
+	.btn-outline-secondary:hover {
+		background: #6c757d;
+		color: #fff;
 	}
 	.text-right {
 		text-align: right;
+	}
+	/* Bootstrap 4's styled file input; show the native one instead */
+	.custom-file {
+		flex: 1 1 auto;
+		width: 1%;
+		min-width: 0;
+	}
+	.custom-file-input {
+		box-sizing: border-box;
+		width: 100%;
+		height: calc(1.5em + .75rem + 2px);
+		padding: .3rem .75rem;
+		border: 1px solid #ced4da;
+		border-radius: .25rem 0 0 .25rem;
+	}
+	.custom-file-label {
+		display: none;
 	}
 	.col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
 	.col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12,
@@ -530,6 +594,14 @@ a:hover {
 }
 .zmi-controls > * {
 	margin-bottom:.6rem;
+}
+.zmi-controls > .m-0 {
+	margin-bottom:0;
+}
+/* A full width bar without gutters, as the Bootstrap 4 row was */
+.zmi-controls.row {
+	margin-inline:-15px;
+	gap:0;
 }
 .zmi .zmi-controls .btn-solid.theme-primary,
 .zmi a.btn-solid.theme-primary,
@@ -755,13 +827,16 @@ form.zmi-upload {
 }
 
 
-.zmi main:not(.zmi-patch) > form > table.table {
+.zmi main:not(.zmi-patch) > form > table.table,
+.zmi main:not(.zmi-patch) > form > .zmi-table-bleed {
 	margin: 0 -1rem;
 	max-width: calc(100% + 1.9rem);
 	width: calc(100% + 1.9rem);
 }
 .zmi main > form > table.table tr th:last-child,
-.zmi main > form > table.table tr td:last-child {
+.zmi main > form > table.table tr td:last-child,
+.zmi main > form > .zmi-table-bleed > table.table tr th:last-child,
+.zmi main > form > .zmi-table-bleed > table.table tr td:last-child {
 	padding-right:1rem;
 }
 

@@ -2,6 +2,23 @@
 
 // HELPERS
 
+// Add-ons (e.g. ZCatalog) still use Bootstrap 4's $('#zmi-modal').modal()
+if (window.jQuery && !jQuery.fn.modal) {
+	jQuery.fn.modal = function(action) {
+		return this.each(function() {
+			var dialog = this;
+			if (action === 'show' && !dialog.open) {
+				dialog.showModal();
+				dialog.addEventListener('close', function() {
+					jQuery(dialog).trigger('hide.bs.modal');
+				}, {once: true});
+			} else if (action === 'hide') {
+				dialog.close();
+			}
+		});
+	};
+}
+
 // Simple Check for Absolute URL
 function isURL(str) {
 	return /^(?:\w+:)?\/\/\S*$/.test(str);

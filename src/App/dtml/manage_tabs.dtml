@@ -46,7 +46,7 @@
 			data-length="<dtml-var breadcrumb_length>">
 			<li class="breadcrumb-item meta_type">
 				<dtml-if meta_type>
-					<i class="&dtml-zmi_icon;" title="&dtml-meta_type;"></i>
+					<i class="&dtml-zmi_icon; me-1" title="&dtml-meta_type;"></i>
 					<dtml-var "breadcrumb_length==1 and 'Root Folder' or meta_type">
 				<dtml-else>
 					Object
