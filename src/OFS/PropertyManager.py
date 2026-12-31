@@ -146,7 +146,6 @@ class PropertyManager(Base):
         return 0
 
     @security.protected(access_contents_information)
-    @zpublish(False)
     def getProperty(self, id, d=None):
         """Get the property 'id'.
 
