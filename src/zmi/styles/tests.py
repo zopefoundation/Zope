@@ -68,7 +68,9 @@ class SubscriberTests(Testing.ZopeTestCase.FunctionalTestCase):
             f'{self.resources_base_path}'
             '/++resource++zmi/bootstrap-6.0.0/bootstrap.bundle.min.js'
         )
-        self.assertIn(f'<script type="module" src="{bundle_path}"></script>', body)
+        self.assertIn(
+            f'<script type="module" src="{bundle_path}"></script>',
+            body)
 
 
 class SubscriberTestsUserFromRootUserFolderViewingRootFolder(SubscriberTests):
