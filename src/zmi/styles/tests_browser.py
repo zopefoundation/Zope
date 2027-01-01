@@ -148,33 +148,41 @@ class ZMIBrowserTests(unittest.TestCase):
         self.assertAlmostEqual(field['y'], submit['y'], delta=2)
 
     def test_restored_upload_uses_text_for_filename(self):
-        template = (
-            RESOURCES.parent.parent.parent / 'OFS' / 'dtml'
-            / 'documentEdit.dtml').read_text()
-        upload = re.search(
-            r'<div class="input-group" '
-            r'title="Select Local File for Uploading">'
-            r'.*?</form>', template, re.DOTALL).group()
-        self.page.set_content(
-            '<body class="zmi"><main><form>' + upload + '</main></body>')
-        self.page.add_style_tag(
-            path=str(RESOURCES / 'bootstrap-6.0.0' / 'bootstrap.min.css'))
-        self.page.add_style_tag(path=str(RESOURCES / 'zmi_base.css'))
-        self.page.add_script_tag(path=str(RESOURCES / 'jquery-4.1.0.min.js'))
-        file_input = self.page.get_by_label('Choose file')
-        file_input.set_input_files({
-            'name': '<img src=x onerror=alert(1)>.txt',
-            'mimeType': 'text/plain',
-            'buffer': b'test',
-        })
-        self.assertEqual(
-            self.page.locator('.custom-file-label').inner_text(),
-            '<img src=x onerror=alert(1)>.txt')
-        images = self.page.locator('.custom-file-label img')
-        self.assertEqual(images.count(), 0)
-        input_box = self.page.locator('#file-data').bounding_box()
-        button_box = self.page.get_by_role(
-            'button', name='Upload File').bounding_box()
-        self.assertGreater(input_box['width'], 100)
-        self.assertLessEqual(
-            input_box['x'] + input_box['width'], button_box['x'] + 1)
+        src = RESOURCES.parent.parent.parent
+        templates = (
+            'OFS/dtml/documentEdit.dtml',
+            'OFS/dtml/fileEdit.dtml',
+            'OFS/dtml/imageEdit.dtml',
+            'Products/PageTemplates/www/ptEdit.zpt',
+        )
+        for path in templates:
+            with self.subTest(template=path):
+                template = (src / path).read_text()
+                upload = re.search(
+                    r'<div class="input-group" '
+                    r'title="Select Local File for Uploading">'
+                    r'.*?</form>', template, re.DOTALL).group()
+                html = '<body class="zmi"><main><form>' + upload
+                self.page.set_content(html + '</main></body>')
+                bootstrap = RESOURCES / 'bootstrap-6.0.0' / 'bootstrap.min.css'
+                self.page.add_style_tag(path=str(bootstrap))
+                self.page.add_style_tag(path=str(RESOURCES / 'zmi_base.css'))
+                self.page.add_script_tag(
+                    path=str(RESOURCES / 'jquery-4.1.0.min.js'))
+                file_input = self.page.get_by_label('Choose file')
+                file_input.set_input_files({
+                    'name': '<img src=x onerror=alert(1)>.txt',
+                    'mimeType': 'text/plain',
+                    'buffer': b'test',
+                })
+                self.assertEqual(
+                    self.page.locator('.custom-file-label').inner_text(),
+                    '<img src=x onerror=alert(1)>.txt')
+                images = self.page.locator('.custom-file-label img')
+                self.assertEqual(images.count(), 0)
+                input_box = self.page.locator('#file-data').bounding_box()
+                button_box = self.page.get_by_role(
+                    'button', name='Upload File').bounding_box()
+                self.assertGreater(input_box['width'], 100)
+                self.assertLessEqual(
+                    input_box['x'] + input_box['width'], button_box['x'] + 1)

@@ -76,6 +76,7 @@
 				<div class="custom-file">
 					<input type="file"  name="file" class="form-control custom-file-input" id="file-data" value=""
 						onchange="$('.custom-file label span').text($(this).val().replace(/^.*(\\|\/|\:)/, ''));" />
+					<label class="custom-file-label" for="file-data"><span>Choose file</span></label>
 				</div>
 				<div class="input-group-append">
 					<input class="btn btn-outline-secondary" type="submit" name="manage_upload:method" value="Upload File" />
