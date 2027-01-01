@@ -56,6 +56,7 @@
 .pr-3 { padding-right: 1rem !important; }
 .float-left { float: left !important; }
 .bg-light { background-color: #f8f9fa !important; }
+.font-weight-bold { font-weight: 700 !important; }
 .rounded-right {
 	border-top-right-radius: .25rem !important;
 	border-bottom-right-radius: .25rem !important;
@@ -80,6 +81,15 @@
 	white-space: nowrap;
 	border: 0;
 }
+.sr-only.sr-only-focusable:focus,
+.sr-only.sr-only-focusable:focus-within {
+	position: static !important;
+	width: auto;
+	height: auto;
+	overflow: visible;
+	clip: auto;
+	white-space: normal;
+}
 @media (min-width: 576px) {
 	.d-sm-block { display: block !important; }
 	.d-sm-flex { display: flex !important; }
@@ -93,7 +103,12 @@
 	.d-md-none { display: none !important; }
 }
 @media (max-width: 575.98px) {
-	.table-responsive-sm { overflow-x: auto; }
+	.hidden-xs { display: none !important; }
+	.table-responsive-sm {
+		display: block;
+		width: 100%;
+		overflow-x: auto;
+	}
 }
 
 /* The tabs collapse on small screens only; .collapse is a Bootstrap utility */
@@ -235,6 +250,17 @@ header.navbar {
 	}
 	.form-inline {
 		flex-wrap: wrap;
+		align-items: center;
+	}
+	@media (min-width: 576px) {
+		.form-inline .form-control:not([class*="col-"]) {
+			display: inline-block;
+			width: auto;
+			vertical-align: middle;
+		}
+		.form-inline label {
+			margin-bottom: 0;
+		}
 	}
 	/* Column gutters as in Bootstrap 4: padding instead of gap */
 	.form-group {
@@ -487,7 +513,8 @@ header.navbar {
 		border-color: #0062cc;
 		color: #fff;
 	}
-	.btn-danger {
+	.btn-danger,
+	.btn-danger > * {
 		background: #dc3545;
 		border-color: #dc3545;
 		color: #fff;
@@ -497,7 +524,8 @@ header.navbar {
 		border-color: #bd2130;
 		color: #fff;
 	}
-	.btn-secondary {
+	.btn-secondary,
+	.btn-secondary > * {
 		background: #6c757d;
 		border-color: #6c757d;
 		color: #fff;
@@ -533,16 +561,26 @@ header.navbar {
 		border-color: #f8f9fa;
 		color: #212529;
 	}
-	.btn-outline-secondary {
+	.btn-outline-secondary,
+	.btn-default {
 		border-color: #6c757d;
 		color: #6c757d;
 	}
-	.btn-outline-secondary:hover {
+	.btn-outline-secondary:hover,
+	.btn-default:hover {
 		background: #6c757d;
 		color: #fff;
 	}
 	.text-right {
 		text-align: right;
+	}
+	.form-control-file {
+		display: block;
+		width: 100%;
+	}
+	.input-group > .input-group-prepend:not(.form-control),
+	.input-group > .input-group-append:not(.form-control) {
+		display: flex;
 	}
 	/* Bootstrap 4's styled file input; show the native one instead */
 	.custom-file {
@@ -559,12 +597,19 @@ header.navbar {
 		border-radius: .25rem 0 0 .25rem;
 	}
 	.custom-file-label {
-		display: none;
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
 	}
-	.col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
-	.col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12,
-	.col-md-1, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6,
-	.col-md-7, .col-md-8, .col-md-9, .col-md-10, .col-md-11, .col-md-12 {
+	.col-sm-1:not(.form-control), .col-sm-2:not(.form-control), .col-sm-3:not(.form-control), .col-sm-4:not(.form-control), .col-sm-5:not(.form-control), .col-sm-6:not(.form-control),
+	.col-sm-7:not(.form-control), .col-sm-8:not(.form-control), .col-sm-9:not(.form-control), .col-sm-10:not(.form-control), .col-sm-11:not(.form-control), .col-sm-12:not(.form-control),
+	.col-md-1:not(.form-control), .col-md-2:not(.form-control), .col-md-3:not(.form-control), .col-md-4:not(.form-control), .col-md-5:not(.form-control), .col-md-6:not(.form-control),
+	.col-md-7:not(.form-control), .col-md-8:not(.form-control), .col-md-9:not(.form-control), .col-md-10:not(.form-control), .col-md-11:not(.form-control), .col-md-12:not(.form-control) {
 		padding-inline: 0;
 	}
 	@media (min-width: 576px) {

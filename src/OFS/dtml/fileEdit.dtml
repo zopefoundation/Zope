@@ -73,9 +73,11 @@
 	<dtml-unless wl_isLocked>
 		<form action="<dtml-var "REQUEST.URL1" html_quote>" method="post" enctype="multipart/form-data" class="zmi-upload mt-4">
 			<div class="input-group" title="Select Local File for Uploading">
-				<label for="file-data" class="sr-only">Choose file</label>
-				<input type="file" name="file" class="form-control" id="file-data" value="" />
-				<div class="input-group-btn">
+				<div class="custom-file">
+					<input type="file"  name="file" class="form-control custom-file-input" id="file-data" value=""
+						onchange="$('.custom-file label span').text($(this).val().replace(/^.*(\\|\/|\:)/, ''));" />
+				</div>
+				<div class="input-group-append">
 					<input class="btn btn-outline-secondary" type="submit" name="manage_upload:method" value="Upload File" />
 				</div>
 			</div>

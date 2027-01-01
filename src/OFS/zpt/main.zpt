@@ -46,7 +46,7 @@
               <i class="fa fa-search tablefilter" onclick="$('#tablefilter').focus()"></i>
               <input id="tablefilter" name="obj_ids:tokens" type="text" title="Filter object list by entering a name. Pressing the Enter key starts recursive search." />
             </th>
-            <th scope="col" class="zmi-object-size text-right d-none d-sm-table-cell">
+            <th scope="col" class="zmi-object-size text-right hidden-xs">
               <a title="Sort Ascending by File-Size"
                  href="?skey=get_size&rkey=asc"
                  tal:attributes="title string:Sort ${rkey_alt_up} by size;
@@ -57,7 +57,7 @@
                 <i class="fa fa-sort"></i>
               </a>
             </th>
-            <th scope="col" class="zmi-object-date text-right d-none d-sm-table-cell">
+            <th scope="col" class="zmi-object-date text-right hidden-xs">
               <a title="Sort Ascending by Modification Date"
                  href="?skey=_p_mtime&rkey=asc"
                  tal:attributes="title string:Sort ${rkey_alt_up} by modification date;
@@ -88,14 +88,14 @@
                   <span class="badge badge-warning" title="This item has been locked by WebDAV" tal:condition="ob/wl_isLocked | nothing">
                     <i class="fa fa-lock"></i>
                   </span>
-                  <span class="zmi-object-title d-none d-sm-inline" tal:condition="ob/title|nothing">
+                  <span class="zmi-object-title hidden-xs" tal:condition="ob/title|nothing">
                     &nbsp;(<span tal:replace="ob/title"></span>)
                   </span>
                 </a>
               </td>
-              <td class="text-right zmi-object-size d-none d-sm-table-cell" tal:content="python:here.compute_size(ob)">
+              <td class="text-right zmi-object-size hidden-xs" tal:content="python:here.compute_size(ob)">
               </td>
-              <td class="text-right zmi-object-date d-none d-sm-table-cell pl-3" tal:content="python:here.last_modified(ob)">
+              <td class="text-right zmi-object-date hidden-xs pl-3" tal:content="python:here.last_modified(ob)">
               </td>
             </tal:obj>
           </tr>
@@ -115,11 +115,11 @@
           <input class="btn btn-primary mr-2" type="submit" name="manage_importExportForm:method" value="Import/Export" tal:condition="python:sm.checkPermission('Import/Export objects', context)" />
 
           <div class="input-group" tal:condition="python: has_order_support and sm.checkPermission('Manage properties', context)">
-            <select class="form-control" name="delta:int">
+            <select class="form-control btn btn-primary" name="delta:int">
               <option tal:repeat="val python:range(1,min(5,len(obs)))" tal:content="val" />
               <option tal:repeat="val python:range(5,len(obs),5)" tal:content="val" />
             </select>
-            <div class="d-flex">
+            <div class="input-group-append">
               <button type="submit" name="manage_move_objects_up:method" value="Move up"
                 title="Move selected items up" class="btn btn-primary">
                 <i class="fas fa-arrow-up"></i>

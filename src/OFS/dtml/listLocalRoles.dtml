@@ -27,12 +27,12 @@
     <form action="manage_delLocalRoles" method="POST"
           class="zmi-localroles-delete">
       <dtml-in get_local_roles>
-        <div>
+        <div class="form-check">
            <input type="checkbox" class="form-check-input" name="userids:list"
                   value="&dtml-sequence-key;"
                   id="&dtml-sequence-key;_&dtml-sequence-item;" />
           <label for="&dtml-sequence-key;_&dtml-sequence-item;"
-                 class="form-label">
+                 class="form-check-label">
              <a href="manage_editLocalRoles?userid=&dtml.url_quote-sequence-key;">
                <strong>&dtml-sequence-key;</strong></a>
                (<dtml-in sequence-item>&dtml-sequence-item;<dtml-unless

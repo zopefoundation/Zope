@@ -47,7 +47,7 @@
 					<dtml-in undoable_transactions mapping>
 						<tr>
 							<td>
-								<div class=" text-right"><input class="form-check-input" type="checkbox" name="transaction_info:list" value="&dtml-id;" /></div>
+								<div class="form-check text-right"><input class="form-check-input" type="checkbox" name="transaction_info:list" value="&dtml-id;" /></div>
 							</td>
 							<td>
 								<dtml-var description html_quote newline_to_br>

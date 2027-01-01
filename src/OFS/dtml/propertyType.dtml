@@ -66,7 +66,7 @@
 											>value="&dtml-new_value;"
 										</dtml-if>>
 									<dtml-elif "new_type=='boolean'"
-										><div><input class="form-check-input" type="checkbox" name="&dtml-value_name;"
+										><div class="form-check"><input class="form-check-input" type="checkbox" name="&dtml-value_name;"
 											<dtml-if new_value>checked="checked"</dtml-if>
 										/></div>
 									<dtml-elif "new_type in ('text', 'lines')"

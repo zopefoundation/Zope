@@ -20,7 +20,7 @@
 				<div class="col-sm-9 col-md-10">
 					<input id="context" class="form-control code" type="text" name="name_context" placeholder="context"
 						value="<dtml-var expr="getAssignedName('name_context', '')" html_quote>"/>
-					<small class="form-text text-secondary">Recommended value: context<br/>
+					<small class="form-text text-muted">Recommended value: context<br/>
 						<em>
 							This is the object on which the script is being called, also known as the
 							&quot;acquisition parent&quot; of the script.  This <em>may</em> be the
@@ -36,7 +36,7 @@
 				<div class="col-sm-9 col-md-10">
 					<input id="container" class="form-control code" type="text" name="name_container" placeholder="container"
 						value="<dtml-var expr="getAssignedName('name_container', '')" html_quote>"/>
-					<small class="form-text text-secondary">Recommended value: container<br/>
+					<small class="form-text text-muted">Recommended value: container<br/>
 						<em>
 							This is the <dtml-with expr="aq_inner.aq_parent">&dtml-meta_type;
 							"&dtml.missing.html_quote-title_or_id;"</dtml-with>, in which this
@@ -51,7 +51,7 @@
 				<div class="col-sm-9 col-md-10">
 					<input id="script" class="form-control code" type="text" name="name_m_self" placeholder="script"
 						value="<dtml-var expr="getAssignedName('name_m_self', '')" html_quote>"/>
-					<small class="form-text text-secondary">Recommended value: script<br/>
+					<small class="form-text text-muted">Recommended value: script<br/>
 						<em>
 							This is the script object &quot;&dtml-title_or_id;&quot; itself.
 						</em>
@@ -64,7 +64,7 @@
 				<div class="col-sm-9 col-md-10">
 					<input id="namespace" class="form-control code" type="text" name="name_ns" placeholder="_"
 						value="<dtml-var expr="getAssignedName('name_ns', '')" html_quote>"/>
-					<small class="form-text text-secondary">Recommended value:  _ (underscore character)<br/>
+					<small class="form-text text-muted">Recommended value:  _ (underscore character)<br/>
 						<em>
 							When the script is called from DTML, this is the caller's
 							DTML namespace, otherwise it is an empty namespace.
@@ -80,7 +80,7 @@
 				<div class="col-sm-9 col-md-10">
 					<input id="subpath" class="form-control code" type="text" name="name_subpath" placeholder="traverse_subpath"
 						value="<dtml-var expr="getAssignedName('name_subpath', '')" html_quote>"/>
-					<small class="form-text text-secondary">Recommended value: traverse_subpath<br/>
+					<small class="form-text text-muted">Recommended value: traverse_subpath<br/>
 						<em>
 								When the script is published directly from a URL, this is the
 								portion of the URL path after the script's name, split at slash separators

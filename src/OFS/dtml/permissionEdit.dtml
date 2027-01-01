@@ -29,11 +29,11 @@
     </table>
 
     <dtml-unless isTopLevelPrincipiaApplicationObject>
-      <div>
+      <div class="form-check">
         <input type="checkbox" class="form-check-input" name="acquire"
                id="acquire"
                <dtml-var expr="acquiredRolesAreUsedBy(permission_to_manage)">/>
-        <label for="acquire" class="form-label">
+        <label for="acquire" class="form-check-label">
           Also use roles acquired from folders containing this objects
         </label>
       </div>

@@ -20,15 +20,15 @@
   </p>
 
   <form action="manage_reportUserPermissions" method="get" class="mb-4">
-    <div class="form-group row form-inline align-items-center">
-      <label for="username" class="col-sm-3 col-md-2 d-sm-flex justify-content-sm-center">Username:</label>
-      <div class="col-sm-9 col-md-10 d-flex flex-wrap align-items-center gap-2">
-        <input class="form-control w-auto mr-3" type="text" id="username" name="user"
+    <div class="form-group row form-inline">
+      <label for="username" class="col-sm-3 col-md-2">Username:</label>
+      <div class="col-sm-9 col-md-10">
+        <input class="form-control mr-3" type="text" id="username" name="user"
           required="required" placeholder="Enter name of user ..." />
         <input type="submit"
-              class="btn btn-primary mr-3"
-              title="Show user permissions and roles in the context of the current object"
-              value="Show permissions" />
+          class="btn btn-primary mr-sm-2"
+          title="Show user permissions and roles in the context of the current object"
+          value="Show permissions" />
         <input type="button"
           class="btn btn-primary mr-3"
           title="Add a New Local Role for the entered or any other User Name"
@@ -83,8 +83,7 @@
 
     <dtml-with "_.namespace(valid_roles=roles)">
       <form action="manage_changePermissions" method="post">
-        <div class="table-responsive-sm zmi-table-bleed">
-        <table id="table-permissions" class="table table-hover table-bordered">
+        <table id="table-permissions" class="table table-hover table-bordered table-responsive-sm">
           <thead>
             <tr>
               <th scope="col" colspan="2" class="zmi-table-head-permisions">
@@ -129,10 +128,9 @@
                 </td>
                 <dtml-in roles mapping>
                   <td class="zmi-rolename-check"
-                      title="Role: <dtml-var "valid_roles[_['sequence-index']]">
-Permission: &dtml-permission_title;"
+                      title="Role: <dtml-var "valid_roles[_['sequence-index']]">Permission: &dtml-permission_title;"
                       onclick="$(this).children('input').trigger('click')">
-                    <label class="sr-only-focusable"
+                    <label class="sr-only sr-only-focusable"
                            for="&dtml-name;">
                       Role: <dtml-var "valid_roles[_['sequence-index']]">,
                       Permission: <dtml-var "_['permission_title']">
@@ -148,7 +146,6 @@ Permission: &dtml-permission_title;"
 
           </tbody>
         </table>
-        </div>
 
         <div class="zmi-controls">
           <input type="submit" class="btn btn-primary" name="submit"

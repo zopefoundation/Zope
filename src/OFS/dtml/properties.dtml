@@ -60,7 +60,7 @@
 											><input type="text" class="form-control" name="&dtml-id;:&dtml-charset_tag;&dtml-type;"
 												value="<dtml-var "getProperty(id)" html_quote>" />
 										<dtml-elif "type=='boolean'"
-											><div><input type="checkbox" class="form-check-input" name="&dtml-id;:&dtml-type;"
+											><div class="form-check"><input type="checkbox" class="form-check-input" name="&dtml-id;:&dtml-type;"
 												<dtml-if "getProperty(id)">checked="checked"</dtml-if> /></div>
 										<dtml-elif "type in ['tokens','utokens']"
 											><input type="text" class="form-control" name="&dtml-id;:&dtml-charset_tag;&dtml-type;"
@@ -170,7 +170,7 @@
 				To add a new property, enter a name, type and value for the new
 				property and click the <em>Add</em>-button.
 			</p>
-			<div class="input-group form-inline zmi-controls mt-2">
+			<div class="form-group form-inline zmi-controls mt-2">
 				<input type="text" placeholder="Name" title="Name" class="form-control" name="id:<dtml-var "REQUEST.charset.lower()=='utf-8' and 'UTF-8:' or ''">string" value="" />
 				<select name="type" title="Data Type"placeholder="Type" class="form-control">
 					<option>boolean</option>

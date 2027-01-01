@@ -13,11 +13,11 @@
     provided path.
   </p>
 
-  <form action="&dtml-URL0;" name="finderform" class="form-inline align-items-center">
-    <label for="frompath" class="form-label mb-0 mr-3">Search path</label>
+  <form action="&dtml-URL0;" name="finderform" class="form-inline">
+    <label for="frompath" class="form-label mr-3">Search path</label>
         <input type="text" name="frompath" id="frompath"
               value="&dtml.missing-frompath;"
-              class="form-control w-auto mr-3" />
+              class="form-control mr-3" />
         <input class="btn btn-primary" type="submit" value="Go" />
   </form>
 

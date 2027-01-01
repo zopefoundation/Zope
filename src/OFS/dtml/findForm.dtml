@@ -201,9 +201,9 @@
 				<option value="meta_type">Type</option>
 				<option value="id">Id</option>
 			</select>
-			<div class=" px-4 mt-2">
+			<div class="form-check px-4 mt-2">
 				<input id="rkey" class="form-check-input" type="checkbox" name="rkey" value="reverse" />
-				<label for="rkey" class="form-label">Reverse?</label>
+				<label for="rkey" class="form-check-label">Reverse?</label>
 			</div>
 		</div>
 	</td>
@@ -216,7 +216,7 @@
 	<td>
 		<div class="form-inline">
 			<div class="input-group px-0 col-12">
-				<select id="mod" name="obj_mspec" class=" form-control col-4 col-md-3">
+				<select id="mod" name="obj_mspec" class="input-group-prepend form-control col-4 col-md-3">
 					<option value="&lt;"> before</option>
 					<option value="&gt;"> after</option>
 				</select>
@@ -229,13 +229,13 @@
 <tr class="simple-search">
 	<td>&nbsp;</td>
 	<td>
-		<div>
+		<div class="form-check">
 			<input id="thisfolder" class="form-check-input" type="radio" name="search_sub:int" value="0" />
-			<label for="thisfolder" class="form-label">Search only in this folder</label>
+			<label for="thisfolder" class="form-check-label">Search only in this folder</label>
 		</div>
-		<div>
+		<div class="form-check">
 			<input id="subfolder" class="form-check-input" type="radio" name="search_sub:int" value="1" checked="checked" />
-			<label for="subfolder" class="form-label">Search all subfolders</label>
+			<label for="subfolder" class="form-check-label">Search all subfolders</label>
 		</div>
 	</td>
 </tr>
@@ -249,7 +249,7 @@
 				<input id="searchtype"
 					onclick="$('.advanced-search-only').toggle()"
 					class="form-check-input" type="checkbox" name="searchtype" value="advanced" <dtml-if "searchtype=='advanced'"> checked="checked"</dtml-if> />
-				<label for="searchtype" class="form-label">Advanced Search</label>
+				<label for="searchtype" class="form-check-label">Advanced Search</label>
 			</div>
 		</div>
 	</td>

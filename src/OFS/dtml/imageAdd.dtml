@@ -26,7 +26,7 @@
 		<div class="form-group row">
 			<label for="file-data" class="form-label col-sm-3 col-md-2">File</label>
 			<div class="col-sm-9 col-md-10">
-				<input type="file" class="form-control" name="file" id="file-data" value="" />
+				<input type="file" class="btn btn-primary form-control-file" name="file" id="file-data" value="" />
 			</div>
 		</div>
 

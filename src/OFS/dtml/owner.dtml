@@ -35,7 +35,7 @@
 				<input class="btn btn-primary" type="submit" name="submit" value="Take Ownership" />
 				<div class="btn ml-3" >
 					<input type="checkbox" name="recursive" id="recursive" class="form-check-input" />
-					<label for="recursive" class="form-label">Also take ownership of all sub-objects</label>
+					<label for="recursive" class="form-check-label">Also take ownership of all sub-objects</label>
 				</div>
 			</div>
 

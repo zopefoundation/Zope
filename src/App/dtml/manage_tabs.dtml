@@ -14,7 +14,7 @@
 			></dtml-if
 		></dtml-in>
 
-		<nav id="tabs" class="navbar navbar-expand-md mt-0 mb-0 pb-0" role="navigation">
+		<nav id="tabs" class="navbar navbar-light navbar-expand-md mt-0 mb-0 pb-0" role="navigation">
 			<div class="collapse navbar-collapse row" id="tabs_items">
 				<ul class="nav nav-tabs">
 					<dtml-in manage_options mapping>
@@ -46,7 +46,7 @@
 			data-length="<dtml-var breadcrumb_length>">
 			<li class="breadcrumb-item meta_type">
 				<dtml-if meta_type>
-					<i class="&dtml-zmi_icon; mr-1" title="&dtml-meta_type;"></i>
+					<i class="&dtml-zmi_icon;" title="&dtml-meta_type;"></i>
 					<dtml-var "breadcrumb_length==1 and 'Root Folder' or meta_type">
 				<dtml-else>
 					Object

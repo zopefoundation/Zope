@@ -24,7 +24,7 @@
 			<div class="zmi-controls">
 				<input class="form-element" type="hidden" name=":default_method" value="manage_renameObjects" />
 				<input class="btn btn-primary" type="submit" name="manage_renameObjects:method" value=" Ok " />
-				<input class="btn btn-outline-secondary" type="submit" name="manage_main:method" value="Cancel" />
+				<input class="btn btn-default" type="submit" name="manage_main:method" value="Cancel" />
 			</div>
 
 		</form>

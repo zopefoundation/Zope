@@ -30,17 +30,17 @@
     <div class="form-group row">
       <label for="download" class="col-sm-3 col-md-2">Export to</label>
       <div class="col-sm-9 col-md-10" id="download">
-        <div>
+        <div class="form-check">
           <input class="form-check-input" type="radio" name="download:int"
                  value="1" id="download_local" />
-          <label for="download_local" class="form-label">
+          <label for="download_local" class="form-check-label">
             Download to local machine
           </label>
         </div>
-        <div>
+        <div class="form-check">
           <input class="form-check-input" type="radio" name="download:int"
                  value="0" id="download_server" checked />
-          <label for="download_server" class="form-label">
+          <label for="download_server" class="form-check-label">
             Save to file on server
           </label>
         </div>
@@ -91,17 +91,17 @@
     <div class="form-group row">
       <label for="ownership" class="col-sm-3 col-md-2">Ownership</label>
       <div class="col-sm-9 col-md-10" id="Ownership">
-        <div>
+        <div class="form-check">
           <input type="radio" class="form-check-input" name="set_owner:int"
                  value="1" id="owner_take" checked />
-          <label for="owner_take" class="form-label">
+          <label for="owner_take" class="form-check-label">
             Take ownership of imported objects
           </label>
         </div>
-        <div>
+        <div class="form-check">
           <input type="radio" class="form-check-input" name="set_owner:int"
                  value="0" id="owner_retain" />
-          <label for="owner_retain" class="form-label">
+          <label for="owner_retain" class="form-check-label">
             Retain existing ownership information
           </label>
         </div>
@@ -113,11 +113,11 @@
         Suppress events
       </label>
       <div class="col-sm-9 col-md-10" id="Ownership">
-        <div class="d-flex align-items-baseline">
+        <div class="form-check">
           <input type="checkbox" class="form-check-input"
                  name="suppress_events:int"
                  value="1" id="suppress_events" />
-          <label for="suppress_events" class="form-label">
+          <label for="suppress_events" class="form-check-label">
             Suppress events during import. Dangerous, see comment above.
           </label>
         </div>

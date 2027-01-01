@@ -64,7 +64,7 @@
               tal:content="interface/name">Interface Name</td>
         </tr>
       </table>
-      <div class="zmi-controls form-group" tal:condition="view/getAvailableInterfaceNames">
+      <div class="zmi-controls form-group form-inline" tal:condition="view/getAvailableInterfaceNames">
             <input class="btn btn-primary" type="submit" name="SAVE"
                    value="Add" i18n:attributes="value"/>
       </div>
