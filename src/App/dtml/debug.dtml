@@ -32,10 +32,10 @@
       <dtml-in rcdeltas mapping>
       <dtml-if sequence-start>
       <tr>
-      <th class="fg-2">Class</th>
-      <th class="fg-2"><dtml-var rcdate fmt="%Y/%m/%d - %H:%M:%S" null=""></th>
-      <th class="fg-2"><dtml-var ZopeTime fmt="%Y/%m/%d - %H:%M:%S"></th>
-      <th class="fg-2">Delta</th>
+      <th class="text-muted">Class</th>
+      <th class="text-muted"><dtml-var rcdate fmt="%Y/%m/%d - %H:%M:%S" null=""></th>
+      <th class="text-muted"><dtml-var ZopeTime fmt="%Y/%m/%d - %H:%M:%S"></th>
+      <th class="text-muted">Delta</th>
       </tr>
       </dtml-if>
       <tr>
@@ -49,25 +49,25 @@
     </dtml-if>
   </dtml-let>
 
-  <div class="zmi-controls row border-top border-bottom p-3 bg-1">
-    <form action="&dtml-URL;" method="GET" class="form-group d-flex flex-wrap align-items-center p-0 m-0">
-      <button class="btn-solid theme-primary me-3"
+  <div class="zmi-controls row border-top border-bottom p-3 bg-light">
+    <form action="&dtml-URL;" method="GET" class="form-group form-inline align-items-center p-0 m-0">
+      <button class="btn btn-primary mr-3"
         onclick="window.location.href='&dtml-URL;?update_snapshot=1';"
       >Update Snapshot</button>
       <dtml-if debug_auto_reload>
-          <button class="btn-solid theme-primary me-3"
+          <button class="btn btn-primary mr-3"
             onclick="window.location.href='&dtml-URL;';"
           >Stop auto refresh</button>
         </form>
       <dtml-else>
-          <button class="btn-solid theme-primary me-3"
+          <button class="btn btn-primary mr-3"
             onclick="window.location.href='&dtml-URL;';"
           >Refresh</button>
         </form>
-        <form action="&dtml-URL;" method="GET" class="form-group d-flex flex-wrap align-items-center p-0 m-0">
+        <form action="&dtml-URL;" method="GET" class="form-group form-inline align-items-center p-0 m-0">
           <label for="debug_auto_reload" class="mx-3 mb-0">Auto refresh interval (seconds):</label>
-          <input class="form-control w-auto me-3" type="text" id="debug_auto_reload" name="debug_auto_reload" size="3" value="10" />
-          <input class="btn-solid theme-primary" type="submit" value="Start auto refresh" />
+          <input class="form-control w-auto mr-3" type="text" id="debug_auto_reload" name="debug_auto_reload" size="3" value="10" />
+          <input class="btn btn-primary" type="submit" value="Start auto refresh" />
         </form>
       </dtml-if>
     </form>

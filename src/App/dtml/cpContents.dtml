@@ -10,35 +10,35 @@
 
   <table class="table">
     <tr>
-      <th class="fg-2">Zope Version</th>
+      <th class="text-muted">Zope Version</th>
       <td class="code">&dtml-ZopeVersion;</td>
     </tr>
     <tr>
-      <th class="fg-2">Python Version</th>
+      <th class="text-muted">Python Version</th>
       <td class="code">&dtml-sys_version;</td>
     </tr>
     <tr>
-      <th class="fg-2">System Platform</th>
+      <th class="text-muted">System Platform</th>
       <td class="code">&dtml-sys_platform;</td>
     </tr>
     <tr>
-      <th class="fg-2">INSTANCE_HOME</th>
+      <th class="text-muted">INSTANCE_HOME</th>
       <td class="code">&dtml-getINSTANCE_HOME;</td>
     </tr>
     <tr>
-      <th class="fg-2">CLIENT_HOME</th>
+      <th class="text-muted">CLIENT_HOME</th>
       <td class="code">&dtml-getCLIENT_HOME;</th>
     </tr>
     <tr>
-      <th class="fg-2">Debug mode</th>
+      <th class="text-muted">Debug mode</th>
       <td class="code">&dtml-debug_mode;</td>
     </tr>
     <tr>
-      <th class="fg-2">Process Id</th>
+      <th class="text-muted">Process Id</th>
       <td class="code">&dtml-process_id;</td>
     </tr>
     <tr>
-      <th class="fg-2">Running For</th>
+      <th class="text-muted">Running For</th>
       <td class="code">&dtml-process_time;</td>
     </tr>
   </table>

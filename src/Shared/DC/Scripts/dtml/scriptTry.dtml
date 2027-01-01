@@ -34,7 +34,7 @@
 		</table>
 
 		<div class="zmi-controls">
-			<input class="btn-solid theme-primary" type="submit" name="submit" value="Run Scripts" />
+			<input class="btn btn-primary" type="submit" name="submit" value="Run Scripts" />
 		</div>
 
 	</form>

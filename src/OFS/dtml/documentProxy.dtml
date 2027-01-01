@@ -15,8 +15,8 @@
 	<form action="manage_proxy" method="post">
 
 		<div class="form-group row">
-			<label for="roles" class="form-label sm:col-3 md:col-2">Proxy Roles</label>
-			<div class="sm:col-3 md:col-10">
+			<label for="roles" class="form-label col-sm-3 col-md-2">Proxy Roles</label>
+			<div class="col-sm-3 col-md-10">
 				<select class="form-control" id="roles" name="roles:list" size="7" multiple="multiple">
 					<dtml-in valid_roles
 						><dtml-if expr="_vars['sequence-item'] != 'Shared'"
@@ -29,7 +29,7 @@
 		</div>
 
 		<div class="zmi-controls">
-			<input class="btn-solid theme-primary" type="submit" name="submit" value="Save Changes" />
+			<input class="btn btn-primary" type="submit" name="submit" value="Save Changes" />
 		</div>
 
 	</form>

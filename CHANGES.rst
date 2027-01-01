@@ -11,7 +11,12 @@ https://github.com/zopefoundation/Zope/blob/5.x/CHANGES.rst.
 7.0 (unreleased)
 ----------------
 
-- Update the ZMI to Bootstrap 6.0.0 and jQuery 4.1.0.
+- Update the ZMI to Bootstrap 6.0.0 and jQuery 4.1.0. Existing Bootstrap
+  4 class names used by Zope templates remain supported by the ZMI stylesheet;
+  Bootstrap 6 markup and JavaScript APIs are still required for components
+  such as dialogs and menus.
+
+- Prevent ZMI dialog help text from being reinterpreted as HTML.
 
 6.5 (unreleased)
 ----------------

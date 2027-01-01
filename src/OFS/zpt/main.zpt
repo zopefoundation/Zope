@@ -20,7 +20,7 @@
       <table class="table table-striped table-hover table-sm objectItems" tal:condition="obs">
         <thead class="thead-light" tal:attributes="class python:'thead-light sorted_%s'%(request.get('rkey',''))">
           <tr>
-            <th scope="col" class="zmi-object-check text-end">
+            <th scope="col" class="zmi-object-check text-right">
               <input type="checkbox" id="checkAll" onclick="checkbox_all();" />
             </th>
             <th scope="col" class="zmi-object-type">
@@ -46,7 +46,7 @@
               <i class="fa fa-search tablefilter" onclick="$('#tablefilter').focus()"></i>
               <input id="tablefilter" name="obj_ids:tokens" type="text" title="Filter object list by entering a name. Pressing the Enter key starts recursive search." />
             </th>
-            <th scope="col" class="zmi-object-size text-end d-none sm:d-table-cell">
+            <th scope="col" class="zmi-object-size text-right d-none d-sm-table-cell">
               <a title="Sort Ascending by File-Size"
                  href="?skey=get_size&rkey=asc"
                  tal:attributes="title string:Sort ${rkey_alt_up} by size;
@@ -57,7 +57,7 @@
                 <i class="fa fa-sort"></i>
               </a>
             </th>
-            <th scope="col" class="zmi-object-date text-end d-none sm:d-table-cell">
+            <th scope="col" class="zmi-object-date text-right d-none d-sm-table-cell">
               <a title="Sort Ascending by Modification Date"
                  href="?skey=_p_mtime&rkey=asc"
                  tal:attributes="title string:Sort ${rkey_alt_up} by modification date;
@@ -73,46 +73,46 @@
         <tbody>
           <tr tal:repeat="ob_dict obs">
             <tal:obj define="ob nocall:ob_dict/obj">
-              <td class="zmi-object-check text-end" onclick="$(this).children('input').trigger('click');">
+              <td class="zmi-object-check text-right" onclick="$(this).children('input').trigger('click');">
                 <input type="checkbox" class="checkbox-list-item" name="ids:list" tal:attributes="value ob_dict/id"
                   onclick="event.stopPropagation();select_objectitem($(this));" />
               </td>
               <td class="zmi-object-type" onclick="$(this).prev().children('input').trigger('click')">
-                <i title="Broken object" class="fas fa-ban fg-danger" tal:attributes="class ob/zmi_icon | default; title ob/meta_type | default">
-                  <span class="visually-hidden" tal:content="ob/meta_type | default">Broken object</span>
+                <i title="Broken object" class="fas fa-ban text-danger" tal:attributes="class ob/zmi_icon | default; title ob/meta_type | default">
+                  <span class="sr-only" tal:content="ob/meta_type | default">Broken object</span>
                 </i>
               </td>
               <td class="zmi-object-id">
                 <a tal:attributes="href python:'%s/manage_workspace'%(ob_dict['quoted_id'])">
                   <span tal:replace="ob_dict/id">Id</span>
-                  <span class="badge theme-warning" title="This item has been locked by WebDAV" tal:condition="ob/wl_isLocked | nothing">
+                  <span class="badge badge-warning" title="This item has been locked by WebDAV" tal:condition="ob/wl_isLocked | nothing">
                     <i class="fa fa-lock"></i>
                   </span>
-                  <span class="zmi-object-title d-none sm:d-inline" tal:condition="ob/title|nothing">
+                  <span class="zmi-object-title d-none d-sm-inline" tal:condition="ob/title|nothing">
                     &nbsp;(<span tal:replace="ob/title"></span>)
                   </span>
                 </a>
               </td>
-              <td class="text-end zmi-object-size d-none sm:d-table-cell" tal:content="python:here.compute_size(ob)">
+              <td class="text-right zmi-object-size d-none d-sm-table-cell" tal:content="python:here.compute_size(ob)">
               </td>
-              <td class="text-end zmi-object-date d-none sm:d-table-cell ps-3" tal:content="python:here.last_modified(ob)">
+              <td class="text-right zmi-object-date d-none d-sm-table-cell pl-3" tal:content="python:here.last_modified(ob)">
               </td>
             </tal:obj>
           </tr>
         </tbody>
       </table>
 
-      <div class="form-group d-flex flex-wrap zmi-controls" tal:define="
+      <div class="form-group form-inline zmi-controls" tal:define="
         delete_allowed python:sm.checkPermission('Delete objects', context)" tal:condition="obs">
         <div class="input-group">
           <tal:copy-paste condition="not:context/dontAllowCopyAndPaste|nothing">
-            <input class="btn-solid theme-primary me-2" type="submit" name="manage_renameForm:method" value="Rename" />
-            <input class="btn-solid theme-primary me-2" type="submit" name="manage_cutObjects:method" value="Cut" tal:condition="delete_allowed" />
-            <input class="btn-solid theme-primary me-2" type="submit" name="manage_copyObjects:method" value="Copy" />
-            <input class="btn-solid theme-primary me-2" type="submit" name="manage_pasteObjects:method" value="Paste" tal:condition="here/cb_dataValid" />
+            <input class="btn btn-primary mr-2" type="submit" name="manage_renameForm:method" value="Rename" />
+            <input class="btn btn-primary mr-2" type="submit" name="manage_cutObjects:method" value="Cut" tal:condition="delete_allowed" />
+            <input class="btn btn-primary mr-2" type="submit" name="manage_copyObjects:method" value="Copy" />
+            <input class="btn btn-primary mr-2" type="submit" name="manage_pasteObjects:method" value="Paste" tal:condition="here/cb_dataValid" />
           </tal:copy-paste>
-          <input class="btn-solid theme-primary me-2" type="submit" name="manage_delObjects:method" value="Delete" tal:condition="delete_allowed" />
-          <input class="btn-solid theme-primary me-2" type="submit" name="manage_importExportForm:method" value="Import/Export" tal:condition="python:sm.checkPermission('Import/Export objects', context)" />
+          <input class="btn btn-primary mr-2" type="submit" name="manage_delObjects:method" value="Delete" tal:condition="delete_allowed" />
+          <input class="btn btn-primary mr-2" type="submit" name="manage_importExportForm:method" value="Import/Export" tal:condition="python:sm.checkPermission('Import/Export objects', context)" />
 
           <div class="input-group" tal:condition="python: has_order_support and sm.checkPermission('Manage properties', context)">
             <select class="form-control" name="delta:int">
@@ -121,20 +121,20 @@
             </select>
             <div class="d-flex">
               <button type="submit" name="manage_move_objects_up:method" value="Move up"
-                title="Move selected items up" class="btn-solid theme-primary">
+                title="Move selected items up" class="btn btn-primary">
                 <i class="fas fa-arrow-up"></i>
               </button>
               <button type="submit" name="manage_move_objects_down:method" value="Move down"
-                title="Move selected items down" class="btn-solid theme-primary rounded-end">
+                title="Move selected items down" class="btn btn-primary rounded-right">
                 <i class="fas fa-arrow-down"></i>
               </button>
             </div>
             <button type="submit" name="manage_move_objects_to_top:method" value="Move to top"
-              title="Move selected items to top" class="btn-solid theme-primary ms-2 me-2">
+              title="Move selected items to top" class="btn btn-primary ml-2 mr-2">
               <i class="fas fa-arrow-up" style="border-top: 0.2rem solid silver;"></i>
             </button>
             <button type="submit" name="manage_move_objects_to_bottom:method" value="Move to bottom"
-               title="Move selected items to bottom" class="btn-solid theme-primary">
+               title="Move selected items to bottom" class="btn btn-primary">
               <i class="fas fa-arrow-down" style="border-bottom: 0.2rem solid silver;"></i>
             </button>
           </div>
@@ -144,14 +144,14 @@
     </tal:not-empty>
 
     <tal:empty condition="not:obs">
-      <div class="alert theme-info mt-4 mb-4">
+      <div class="alert alert-info mt-4 mb-4">
         There are currently no items in <em tal:content="here/title_or_id"></em>.
       </div>
       <div class="form-group">
         <tal:copy-paste condition="not:context/dontAllowCopyAndPaste|nothing">
-          <input class="btn-solid theme-primary" type="submit" name="manage_pasteObjects:method" value="Paste" tal:condition="here/cb_dataValid" />
+          <input class="btn btn-primary" type="submit" name="manage_pasteObjects:method" value="Paste" tal:condition="here/cb_dataValid" />
         </tal:copy-paste>
-        <input class="btn-solid theme-primary" type="submit" name="manage_importExportForm:method" value="Import/Export" tal:condition="python:sm.checkPermission('Import/Export objects', context)" />
+        <input class="btn btn-primary" type="submit" name="manage_importExportForm:method" value="Import/Export" tal:condition="python:sm.checkPermission('Import/Export objects', context)" />
       </div>
     </tal:empty>
   </form>

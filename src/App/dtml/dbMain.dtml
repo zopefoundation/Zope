@@ -13,7 +13,7 @@
       <tr>
         <th colspan="2">
           Database information
-          <i class="fa fa-database fg-secondary ms-1 me-1"></i>
+          <i class="fa fa-database text-secondary ml-1 mr-1"></i>
           <em>&dtml-id;</em>
         </th>
       </tr>
@@ -49,13 +49,13 @@
   <div class="zmi-controls mb-5">
     <form action="&dtml-URL1;/manage_pack" method="post">
       <div class="input-group">
-        <input class="btn-solid theme-danger" id="pack" type="submit"
+        <input class="btn btn-danger" id="pack" type="submit"
           name="submit" value="Pack" />
-        <input class="btn-solid btn-outline theme-primary ms-2 text-end" type="text"
+        <input class="form-control col-sm-1 col-3 ml-2 text-right" type="text"
               name="days:float" value="0" size="3" />
-        <label class="mt-2 ms-2">days</label>
+        <label class="mt-2 ml-2">days</label>
       </div>
-      <small class="form-text fg-2">
+      <small class="form-text text-muted">
         Pack: Remove previous object revisions older than the selected
         number of days.
       </small>
@@ -71,12 +71,12 @@
           <th>
             <em>Cache Name</em></th>
           <th>
-            <em class="d-none md:d-block">Number of active objects</em>
-            <em class="sm:d-block md:d-none">Active</em>
+            <em class="d-none d-md-block">Number of active objects</em>
+            <em class="d-sm-block d-md-none">Active</em>
           </th>
           <th>
-            <em class="d-none md:d-block">Total active and non-active objects</em>
-            <em class="sm:d-block md:d-none">Total</em>
+            <em class="d-none d-md-block">Total active and non-active objects</em>
+            <em class="d-sm-block d-md-none">Total</em>
           </th>
       </tr>
     </thead>
@@ -97,7 +97,7 @@
   </table>
 
   <p class="form-help">
-    <a href="cache_detail" class="me-3" target="blank">
+    <a href="cache_detail" class="mr-3" target="blank">
       <i class="fas fa-microchip" title="Cache detail"></i>
       Cache detail
     </a>
@@ -109,9 +109,9 @@
 
   <div class="zmi-controls mb-5">
     <form action="&dtml-URL1;/manage_minimize" method="post">
-      <input class="btn-solid theme-primary" id="minimize" type="submit"
+      <input class="btn btn-primary" id="minimize" type="submit"
              name="submit" value="Minimize" />
-      <small class="form-text fg-2">
+      <small class="form-text text-muted">
         Minimize: Remove all objects from all ZODB in-memory caches.
       </small>
     </form>

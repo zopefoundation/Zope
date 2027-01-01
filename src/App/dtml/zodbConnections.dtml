@@ -15,15 +15,15 @@
   <h3>ZODB database connections</h3>
   <table class="table table-striped mt-3 mb-5">
     <tr>
-      <th class="fg-2 pe-3">Opened at</th>
-      <th class="fg-2 pe-3">Duration</th>
-      <th class="fg-2 w-100">Info</th>
+      <th class="text-muted pr-3">Opened at</th>
+      <th class="text-muted pr-3">Duration</th>
+      <th class="text-muted w-100">Info</th>
     </tr>
     <dtml-in dbconnections mapping>
       <tr>
-        <td class="text-nowrap pe-3" valign="top">&dtml-open_since;</td>
-        <td class="text-nowrap pe-3" valign="top"><dtml-var "open_for or '-'"></td>
-        <td class="text-nowrap fg-primary">
+        <td class="text-nowrap pr-3" valign="top">&dtml-open_since;</td>
+        <td class="text-nowrap pr-3" valign="top"><dtml-var "open_for or '-'"></td>
+        <td class="text-nowrap text-primary">
           <dtml-if open_for>
             <details>
               <dtml-if request_info>

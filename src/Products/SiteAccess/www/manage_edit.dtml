@@ -14,7 +14,7 @@ probably need to manage Zope using its raw IP address to fix things.
 
 <form action="set_map" method="post">
 
-<small class="fg-secondary">
+<small class="text-secondary">
   Each line represents a path mapping for a single host
   (<strong>host/path</strong>),
   or a set of hosts (<strong>*.host/path</strong>).
@@ -27,10 +27,10 @@ probably need to manage Zope using its raw IP address to fix things.
 
 <div class="zmi-controls">
   <dtml-if wl_isLocked>
-   <input class="btn-solid theme-primary disabled" type="submit" name="submit" value="Save Changes" disabled="disabled" />
-   <span class="badge theme-warning" title="Configuration is locked and cannot be changed"><i class="fa fa-lock"></i></span>
+   <input class="btn btn-primary disabled" type="submit" name="submit" value="Save Changes" disabled="disabled" />
+   <span class="badge badge-warning" title="Configuration is locked and cannot be changed"><i class="fa fa-lock"></i></span>
   <dtml-else>
-   <input class="btn-solid theme-primary" type="submit" name="submit" value="Save Changes" />
+   <input class="btn btn-primary" type="submit" name="submit" value="Save Changes" />
   </dtml-if>
 </div>
 

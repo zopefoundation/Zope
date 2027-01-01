@@ -66,7 +66,7 @@
 											>value="&dtml-new_value;"
 										</dtml-if>>
 									<dtml-elif "new_type=='boolean'"
-										><div><input class="check" type="checkbox" name="&dtml-value_name;"
+										><div><input class="form-check-input" type="checkbox" name="&dtml-value_name;"
 											<dtml-if new_value>checked="checked"</dtml-if>
 										/></div>
 									<dtml-elif "new_type in ('text', 'lines')"
@@ -110,13 +110,13 @@
 			</table>
 
 			<div class="zmi-controls">
-				<input class="btn-solid theme-primary" type="submit" name="manage_changePropertyTypes:method" value="Save Changes" />
-				<input class="btn-solid theme-primary" type="submit" name="manage_propertyTypeForm:method" value="Edit with new Types" />
+				<input class="btn btn-primary" type="submit" name="manage_changePropertyTypes:method" value="Save Changes" />
+				<input class="btn btn-primary" type="submit" name="manage_propertyTypeForm:method" value="Edit with new Types" />
 			</div>
 
 		<dtml-else>
 
-			<div class="alert theme-warning">No properties were selected for this item.</div>
+			<div class="alert alert-warning">No properties were selected for this item.</div>
 
 		</dtml-if>
 

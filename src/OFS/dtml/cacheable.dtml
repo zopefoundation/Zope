@@ -8,7 +8,7 @@
 		<div class="form-group row mt-4 mb-4" title="Cache this object using">
 			<div class="input-group col-12">
 				<div>
-					<span class="input-group-text">Cache&nbsp;<span class="d-none sm:d-block">this object using </span></span>
+					<span class="input-group-text">Cache&nbsp;<span class="d-none d-sm-block">this object using </span></span>
 				</div>
 					<select class="form-control" id="manager_id" name="manager_id">
 						<option value="">None</option>
@@ -18,7 +18,7 @@
 						</dtml-in>
 					</select>
 					<div>
-						<input class="btn-solid theme-primary" style="width:8rem" type="submit" name="ZCacheable_setManagerId:method" value="Save Changes" />
+						<input class="btn btn-primary" style="width:8rem" type="submit" name="ZCacheable_setManagerId:method" value="Save Changes" />
 				</div>
 			</div>
 		</div>
@@ -29,7 +29,7 @@
 				<div class="input-group col-12">
 						<span class="form-control input-group-text"><a href="&dtml-ZCacheable_getManagerURL;/manage_main">Cache Settings ...</a></span>
 						<div>
-							<input class="btn-solid theme-primary" style="width:8rem" type="submit" name="ZCacheable_invalidate:method" value="Invalidate" />
+							<input class="btn btn-primary" style="width:8rem" type="submit" name="ZCacheable_invalidate:method" value="Invalidate" />
 					</div>
 				</div>
 			</div>

@@ -12,29 +12,29 @@
 				<div class="form-group row">
 					<dtml-if cb_isMoveable>
 						<input type="hidden" name="ids:list" value="&dtml-getId;" />
-						<label for="&dtml-getId;" class="form-label sm:col-3 md:col-2">&dtml-getId; <em>to</em>:</label>
-						<div class="md:col-10 sm:col-9">
+						<label for="&dtml-getId;" class="form-label col-sm-3 col-md-2">&dtml-getId; <em>to</em>:</label>
+						<div class="col-md-10 col-sm-9">
 							<input class="form-control" type="text" name="new_ids:list" value="&dtml-getId;" />
 						</div>
 					<dtml-else>
-						<label class="fg-2">&dtml-getId; may not be renamed.</label>
+						<label class="text-muted">&dtml-getId; may not be renamed.</label>
 					</dtml-if>
 				</div>
 			</dtml-in>
 			<div class="zmi-controls">
 				<input class="form-element" type="hidden" name=":default_method" value="manage_renameObjects" />
-				<input class="btn-solid theme-primary" type="submit" name="manage_renameObjects:method" value=" Ok " />
-				<input class="btn-outline theme-secondary" type="submit" name="manage_main:method" value="Cancel" />
+				<input class="btn btn-primary" type="submit" name="manage_renameObjects:method" value=" Ok " />
+				<input class="btn btn-outline-secondary" type="submit" name="manage_main:method" value="Cancel" />
 			</div>
 
 		</form>
 
 	<dtml-else>
 
-		<div class="alert theme-warning" role="alert">You must select an item to rename.</div>
+		<div class="alert alert-warning" role="alert">You must select an item to rename.</div>
 
 		<div class="zmi-controls">
-			<a href="manage_main" class="btn-solid theme-primary">Ok</a>
+			<a href="manage_main" class="btn btn-primary">Ok</a>
 		</div>
 
 	</dtml-if>

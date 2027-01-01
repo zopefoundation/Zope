@@ -17,7 +17,7 @@
 			</select>
 
 		<div class="zmi-controls">
-			<input class="btn-solid theme-primary" type="submit" name="submit" value="Save Changes" />
+			<input class="btn btn-primary" type="submit" name="submit" value="Save Changes" />
 		</div>
 
 	</form>

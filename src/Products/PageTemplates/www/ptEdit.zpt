@@ -8,32 +8,32 @@
 	<input type="hidden" name="encoding" value="utf-8" />
 
 	<div class="form-group row">
-		<label for="title" class="form-label sm:col-3 md:col-2">Title</label>
-		<div class="sm:col-9 md:col-10">
+		<label for="title" class="form-label col-sm-3 col-md-2">Title</label>
+		<div class="col-sm-9 col-md-10">
 			<input id="title" class="form-control" type="text" name="title"
 			tal:attributes="value request/title | context/title" />
 		</div>
 	</div>
 
 	<div class="form-group row">
-		<label for="contenttype" class="form-label sm:col-3 md:col-2">Content&nbsp;Type</label>
-		<div class="sm:col-3 md:col-2">
+		<label for="contenttype" class="form-label col-sm-3 col-md-2">Content&nbsp;Type</label>
+		<div class="col-sm-3 col-md-2">
 			<input id="contenttype" class="form-control" type="text" name="content_type"
 				tal:attributes="value request/content_type | context/content_type" />
 		</div>
 	</div>
 
 	<div class="form-group row">
-		<label for="title" class="form-label sm:col-3 md:col-2">Last Modified</label>
-		<div class="sm:col-5 md:col-5">
+		<label for="title" class="form-label col-sm-3 col-md-2">Last Modified</label>
+		<div class="col-sm-5 col-md-5">
 			<span tal:replace="python: here.last_modified(here)">2018-01-01 00:00</span>
 		</div>
-		<div class="sm:col-4 md:col-5 text-end">
-			<a class="btn-solid theme-secondary" title="Browse HTML source"
+		<div class="col-sm-4 col-md-5 text-right">
+			<a class="btn btn-secondary" title="Browse HTML source"
 				target="_blank" href="source.html" tal:condition="context/html">
 				<i class="far fa-eye"></i>
 			</a>
-			<a class="btn-solid theme-secondary" title="Browse XML source"
+			<a class="btn btn-secondary" title="Browse XML source"
 				target="_blank" href="source.xml" tal:condition="not:context/html">
 				<i class="far fa-eye"></i>
 			</a>
@@ -42,12 +42,12 @@
 	</div>
 
 	<div tal:define="errors context/pt_errors" tal:condition="errors"
-		class="alert theme-danger" role="alert">
+		class="alert alert-danger" role="alert">
 		<pre tal:content="python:'\n'.join(errors)">errors</pre>
 	</div>
 
 	<textarea id="content" data-contenttype="html"
-		class="form-control zmi-zpt zmi-code sm:col-12"
+		class="form-control zmi-zpt zmi-code col-sm-12"
 		name="text:text" wrap="off" rows="20"
 		tal:content="body"
 		tal:attributes="data-readonly python:context.wl_isLocked() and 'true' or 'false'">
@@ -57,19 +57,19 @@
 
 		<div class="col-6 zmi-controls">
 			<input tal:condition="not:context/wl_isLocked"
-				class="btn-solid theme-primary" type="submit" name="pt_editAction:method"
+				class="btn btn-primary" type="submit" name="pt_editAction:method"
 				value="Save Changes" />
 			<input tal:condition="context/wl_isLocked"
-				class="btn-solid theme-primary disabled" type="submit"
+				class="btn btn-primary disabled" type="submit"
 				value="Upload File" disabled="disabled" />
 			<span tal:condition="context/wl_isLocked"
-				class="badge theme-warning" title="Locked"><i class="fa fa-lock"></i></span>
+				class="badge badge-warning" title="Locked"><i class="fa fa-lock"></i></span>
 		</div>
 
-		<div class="col-6 text-end pt-4 mt-2">
+		<div class="col-6 text-right pt-4 mt-2">
 			<input type="hidden" name="expand:int:default" value="0" />
 			<div class="d-flex justify-content-end align-items-center gap-1">
-				<input id="expand" class="check" type="checkbox" value="1" name="expand:int"
+				<input id="expand" class="form-check-input" type="checkbox" value="1" name="expand:int"
 					tal:attributes="checked request/expand | context/expand" />
 				<label for="expand" class="mb-0"
 					title="Caution: Any metal-macros that you use will be expanded in your template's source"
@@ -98,14 +98,14 @@
 	<div class="input-group" title="Select Local File for Uploading">
 		<input type="file" name="file" class="form-control" id="file-data" aria-label="Choose a file to upload" />
 		<input id="encoding" type="text" title="Encoding"
-			class="form-control fg-warning"
+			class="form-control text-warning"
 			style="flex:none;width:5rem;border-radius:0;text-align:center"
 			name="encoding" value="utf-8" placeholder="utf-8" />
 		<div class="input-group-btn">
-			<input class="btn-outline theme-secondary" type="submit" value="Upload File" />
+			<input class="btn btn-outline-secondary" type="submit" value="Upload File" />
 		</div>
 	</div>
-	<small id="encodingHelp" class="form-text fg-warning text-end">
+	<small id="encodingHelp" class="form-text text-warning text-right">
 		Encoding only used for non-XML and non-HTML content
 	</small>
 

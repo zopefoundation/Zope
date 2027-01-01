@@ -20,17 +20,17 @@
   </p>
 
   <form action="manage_reportUserPermissions" method="get" class="mb-4">
-    <div class="form-group row d-flex flex-wrap align-items-center">
-      <label for="username" class="sm:col-3 md:col-2 sm:d-flex sm:justify-content-center">Username:</label>
-      <div class="sm:col-9 md:col-10 d-flex flex-wrap align-items-center gap-2">
-        <input class="form-control w-auto me-3" type="text" id="username" name="user"
+    <div class="form-group row form-inline align-items-center">
+      <label for="username" class="col-sm-3 col-md-2 d-sm-flex justify-content-sm-center">Username:</label>
+      <div class="col-sm-9 col-md-10 d-flex flex-wrap align-items-center gap-2">
+        <input class="form-control w-auto mr-3" type="text" id="username" name="user"
           required="required" placeholder="Enter name of user ..." />
         <input type="submit"
-              class="btn-solid theme-primary me-3"
+              class="btn btn-primary mr-3"
               title="Show user permissions and roles in the context of the current object"
               value="Show permissions" />
         <input type="button"
-          class="btn-solid theme-primary me-3"
+          class="btn btn-primary mr-3"
           title="Add a New Local Role for the entered or any other User Name"
           onclick="window.location.href='manage_listLocalRoles?username=' + $('#username').val()"
           value="Assign Local Roles" />
@@ -83,7 +83,7 @@
 
     <dtml-with "_.namespace(valid_roles=roles)">
       <form action="manage_changePermissions" method="post">
-        <div class="sm:table-responsive zmi-table-bleed">
+        <div class="table-responsive-sm zmi-table-bleed">
         <table id="table-permissions" class="table table-hover table-bordered">
           <thead>
             <tr>
@@ -132,7 +132,7 @@
                       title="Role: <dtml-var "valid_roles[_['sequence-index']]">
 Permission: &dtml-permission_title;"
                       onclick="$(this).children('input').trigger('click')">
-                    <label class="visually-hidden-focusable"
+                    <label class="sr-only-focusable"
                            for="&dtml-name;">
                       Role: <dtml-var "valid_roles[_['sequence-index']]">,
                       Permission: <dtml-var "_['permission_title']">
@@ -151,7 +151,7 @@ Permission: &dtml-permission_title;"
         </div>
 
         <div class="zmi-controls">
-          <input type="submit" class="btn-solid theme-primary" name="submit"
+          <input type="submit" class="btn btn-primary" name="submit"
                  value="Save Changes" />
         </div>
       </form>
@@ -175,23 +175,23 @@ Permission: &dtml-permission_title;"
     <form action="manage_defined_roles" method="post" class="form">
       <div class="form-group">
         <label for="username" class="nowrap">User defined roles</label>
-        <div class="d-flex flex-wrap">
-          <input type="text" class="form-control sm:col-6 md:col-3 me-2 mb-2"
+        <div class="form-inline">
+          <input type="text" class="form-control col-sm-6 col-md-3 mr-2 mb-2"
                  id="role" name="role" placeholder="Define a new user role ..." />
-          <input type="submit" class="btn-solid theme-primary mb-2" name="submit"
+          <input type="submit" class="btn btn-primary mb-2" name="submit"
                  value="Add Role" />
         </div>
       </div>
       <dtml-if userdefined_roles>
         <div class="form-group">
-          <div class="d-flex flex-wrap">
+          <div class="form-inline">
             <select name="roles:list"
-                    class="form-control sm:col-6 md:col-3 me-2  mb-2">
+                    class="form-control col-sm-6 col-md-3 mr-2  mb-2">
               <dtml-in userdefined_roles>
                 <option value="&dtml-sequence-item;">&dtml-sequence-item;</option>
               </dtml-in>
             </select>
-            <input type="submit" class="btn-solid theme-primary  mb-2" name="submit"
+            <input type="submit" class="btn btn-primary  mb-2" name="submit"
                    value="Delete Role" />
           </div>
         </div>

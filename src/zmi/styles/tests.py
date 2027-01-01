@@ -6,6 +6,8 @@ from Testing.ZopeTestCase.placeless import temporaryPlacelessSetUp
 from Testing.ZopeTestCase.placeless import zcml
 from zope.security.management import endInteraction
 
+from .tests_browser import ZMIBrowserTests  # noqa: F401
+
 
 basic_auth = "{0.user_name}:{0.user_password}".format(Testing.ZopeTestCase)
 

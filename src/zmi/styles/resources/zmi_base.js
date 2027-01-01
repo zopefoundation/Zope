@@ -100,7 +100,7 @@ function fix_ancient_gui() {
 	$('body>form,body>textarea,body>table,body>h2,body>h3,body>p,body.zmi-Generic-Setup-Tool>div:not(.dialog)').wrapAll('<main class="container-fluid zmi-patch"></main>');
 	// ADD BOOTSTRAP CLASSES
 	$('input[type="text"], input[type="file"], textarea, select').addClass('form-control zmi-patch');
-	$('input[type="submit"]').addClass('btn-solid theme-primary zmi-patch');
+	$('input[type="submit"]').addClass('btn btn-primary zmi-patch');
 	$('textarea[name*=":text"]').addClass('zmi-code');
 	$('table').addClass('table zmi-patch');
 }
@@ -111,7 +111,7 @@ function fix_ancient_modal_gui() {
 		$('.dialog-body>form,.dialog-body>table,.dialog-body>h2,.dialog-body>h3,.dialog-body>p,.dialog-body>i.zmi-help-icon').wrapAll('<main class="container-fluid zmi-patch"></main>');
 		// ADD BOOTSTRAP CLASSES
 			$('.dialog-body input[type="text"],.dialog-body input[type="file"],.dialog-body textarea,.dialog-body select').addClass('form-control zmi-patch');
-			$('.dialog-body input[type="submit"]').addClass('btn-solid theme-primary zmi-patch');
+			$('.dialog-body input[type="submit"]').addClass('btn btn-primary zmi-patch');
 			$('.dialog-body textarea[name*=":text"]').addClass('zmi-code');
 			$('.dialog-body table').addClass('table zmi-patch');
 	}
@@ -124,7 +124,7 @@ function fix_modern_modal_gui() {
 	// Aggregate multiple Help-Paragraphs
 	if ( $('#zmi-modal .dialog-body p.form-help').length > 1) {
 		var help_text = $('#zmi-modal .dialog-body p.form-help').text();
-		var help_text_html = '<p class="form-help">' + help_text +'</p>';
+		var help_text_html = $('<p class="form-help"></p>').text(help_text);
 		$('#zmi-modal .dialog-body p.form-help').remove();
 		if ( 0 === $('.dialog-body main').length ) {
 			$('#zmi-modal .dialog-body').prepend(help_text_html);

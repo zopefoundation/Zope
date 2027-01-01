@@ -10,7 +10,7 @@
 		<em>Proxy Roles</em> view of method objects for more information.
 	</p>
 
-	<div class="alert theme-info">
+	<div class="alert alert-info">
 		This object is
 		<dtml-if owner_info>
 			<dtml-with owner_info mapping>
@@ -32,9 +32,9 @@
 		<form action="manage_takeOwnership" method="post">
 
 			<div class="zmi-controls">
-				<input class="btn-solid theme-primary" type="submit" name="submit" value="Take Ownership" />
-				<div class="btn ms-3" >
-					<input type="checkbox" name="recursive" id="recursive" class="check" />
+				<input class="btn btn-primary" type="submit" name="submit" value="Take Ownership" />
+				<div class="btn ml-3" >
+					<input type="checkbox" name="recursive" id="recursive" class="form-check-input" />
 					<label for="recursive" class="form-label">Also take ownership of all sub-objects</label>
 				</div>
 			</div>

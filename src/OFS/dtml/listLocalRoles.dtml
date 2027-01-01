@@ -8,7 +8,7 @@
 
 <main class="container-fluid">
 
-  <dtml-if stat><div class="alert theme-success">&dtml-stat;</div></dtml-if>
+  <dtml-if stat><div class="alert alert-success">&dtml-stat;</div></dtml-if>
 
   <p class="form-help">
     Local roles allow you to give particular users extra roles in the context
@@ -28,7 +28,7 @@
           class="zmi-localroles-delete">
       <dtml-in get_local_roles>
         <div>
-           <input type="checkbox" class="check" name="userids:list"
+           <input type="checkbox" class="form-check-input" name="userids:list"
                   value="&dtml-sequence-key;"
                   id="&dtml-sequence-key;_&dtml-sequence-item;" />
           <label for="&dtml-sequence-key;_&dtml-sequence-item;"
@@ -41,7 +41,7 @@
         </div>
       </dtml-in>
       <div class="zmi-controls mt-3 mb-4">
-        <input class="btn-solid theme-primary" type="submit" name="submit"
+        <input class="btn btn-primary" type="submit" name="submit"
                value="Remove" />
       </div>
     </form>
@@ -57,19 +57,19 @@
     <table class="table table-md">
       <thead>
         <tr>
-          <th scope="col" class="ps-3" style="width:50%">User</th>
+          <th scope="col" class="pl-3" style="width:50%">User</th>
           <th scope="col" style="width:50%">Roles</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td class="ps-3">
+          <td class="pl-3">
           <dtml-try>
             <input id="userid" name="userid" class="form-control"
                    placeholder="Enter User Name or Select from List"
                    value="<dtml-var "REQUEST.get('username','')">"
                    required="required" />
-            <select name="userid_list" class="form-control bg-1" size="5"
+            <select name="userid_list" class="form-control bg-light" size="5"
                     onclick="$('#userid').val( $(this).val() );
                              $('#userid').focus();">
               <dtml-in get_valid_userids>
@@ -90,7 +90,7 @@
               <dtml-if "_['sequence-item'] not in ('Anonymous', 'Shared',
                                                    'Authenticated')">
                 <tr>
-                  <td class="zmi-object-check text-end">
+                  <td class="zmi-object-check text-right">
                     <input type="checkbox" name="roles:list"
                            id="&dtml-sequence-item;"
                            value="&dtml-sequence-item;"/>
@@ -106,7 +106,7 @@
   </table>
 
   <div class="zmi-controls mt-3">
-    <input class="btn-solid theme-primary" type="submit" name="submit" value="Add" />
+    <input class="btn btn-primary" type="submit" name="submit" value="Add" />
   </div>
 
 </form>

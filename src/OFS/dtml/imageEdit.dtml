@@ -13,22 +13,22 @@
 	<form action="&dtml-URL1;/manage_edit" method="post" enctype="multipart/form-data" class="zmi-image zmi-metadata">
 
 		<div class="form-group row">
-			<label for="title" class="sm:col-3 md:col-2">Title</label>
-			<div class="sm:col-9 md:col-10">
+			<label for="title" class="col-sm-3 col-md-2">Title</label>
+			<div class="col-sm-9 col-md-10">
 				<input id="title" class="form-control" type="text" name="title" value="<dtml-if title>&dtml-title;</dtml-if>">
 			</div>
 		</div>
 
 		<div class="form-group row">
-			<label for="content-type" class="sm:col-3 md:col-2">Content Type</label>
-			<div class="sm:col-9 md:col-10">
+			<label for="content-type" class="col-sm-3 col-md-2">Content Type</label>
+			<div class="col-sm-9 col-md-10">
 				<input id="content-type" class="form-control" type="text" name="content_type:required" value="<dtml-if content_type>&dtml-content_type;</dtml-if>">
 			</div>
 		</div>
 
 		<div class="form-group row">
-			<label for="preview" class="sm:col-3 md:col-2">Preview</label>
-			<figure id="preview" class="figure sm:col-9 md:col-10"
+			<label for="preview" class="col-sm-3 col-md-2">Preview</label>
+			<figure id="preview" class="figure col-sm-9 col-md-10"
 				><span onclick="javascript: window.open('../<dtml-var "getId()">')"
 					style="cursor:zoom-in" title="Click to View Generic File"
 				><dtml-if "_.same_type(height, 1) and height and height > 250">
@@ -43,18 +43,18 @@
 		</div>
 
 		<div class="form-group row">
-			<label for="preview" class="sm:col-3 md:col-2">Last Modified</label>
-			<div class="sm:col-9 md:col-10">
+			<label for="preview" class="col-sm-3 col-md-2">Last Modified</label>
+			<div class="col-sm-9 col-md-10">
 				<dtml-var "context.last_modified(context)">
 			</div>
 		</div>
 
 		<div class="zmi-controls">
 			<dtml-if wl_isLocked>
-				<input class="btn-solid theme-primary disabled" type="submit" name="submit" value="Save Changes" disabled="disabled" />
-				<span class="badge theme-warning" title="This item has been locked by WebDAV"><i class="fa fa-lock"></i></span>
+				<input class="btn btn-primary disabled" type="submit" name="submit" value="Save Changes" disabled="disabled" />
+				<span class="badge badge-warning" title="This item has been locked by WebDAV"><i class="fa fa-lock"></i></span>
 			<dtml-else>
-				<input class="btn-solid theme-primary" type="submit" name="submit" value="Save Changes" />
+				<input class="btn btn-primary" type="submit" name="submit" value="Save Changes" />
 			</dtml-if>
 		</div>
 	</form>
@@ -63,10 +63,10 @@
 	<dtml-unless wl_isLocked>
 		<form action="manage_upload" method="post" enctype="multipart/form-data" class="zmi-image zmi-upload mt-4">
 			<div class="input-group" title="Select Local File for Uploading">
-				<input type="file" name="file" class="form-control" id="file-data" value=""
-					aria-label="Choose a file to upload" />
+				<label for="file-data" class="sr-only">Choose file</label>
+				<input type="file" name="file" class="form-control" id="file-data" value="" />
 				<div class="input-group-btn">
-					<input class="btn-outline theme-secondary" type="submit" value="Upload File" />
+					<input class="btn btn-outline-secondary" type="submit" value="Upload File" />
 				</div>
 			</div>
 		</form>

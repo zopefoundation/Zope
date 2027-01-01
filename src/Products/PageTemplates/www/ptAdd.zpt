@@ -15,15 +15,15 @@
 <form action="manage_addPageTemplate" method="post" enctype="multipart/form-data" class="zmi-zpt zmi-add">
 
 	<div class="form-group row">
-		<label for="id" class="form-label sm:col-2 md:col-3">Id</label>
-		<div class="sm:col-9 md:col-10">
+		<label for="id" class="form-label col-sm-2 col-md-3">Id</label>
+		<div class="col-sm-9 col-md-10">
 			<input id="id" class="form-control" type="text" name="id" size="40" />
 		</div>
 	</div>
 
 	<div class="form-group row" title="Select File for Uploading the Source Code">
-		<label for="file-data" class="form-label sm:col-2 md:col-3">File</label>
-		<div class="sm:col-9 md:col-10">
+		<label for="file-data" class="form-label col-sm-2 col-md-3">File</label>
+		<div class="col-sm-9 col-md-10">
 				<input id="file-data"
 					class="form-control"
 					type="file" name="file" size="25" value="" />
@@ -31,18 +31,18 @@
 	</div>
 
 	<div class="form-group row">
-		<label for="encoding" class="form-label sm:col-2 md:col-3">Encoding</label>
-		<div class="sm:col-9 md:col-10">
+		<label for="encoding" class="form-label col-sm-2 col-md-3">Encoding</label>
+		<div class="col-sm-9 col-md-10">
 			<input id="encoding" type="text" class="form-control"
 				name="encoding" value="utf-8" placeholder="utf-8" />
-			<small id="encodingHelp" class="form-text fg-secondary">Only used for non-XML and non-HTML content</small>
+			<small id="encodingHelp" class="form-text text-secondary">Only used for non-XML and non-HTML content</small>
 		</div>
 	</div>
 
 
 	<div class="zmi-controls">
-		<input class="btn-solid theme-primary" type="submit" name="submit" value="Add" />
-		<input class="btn-solid theme-primary" type="submit" name="submit" value="Add and Edit" />
+		<input class="btn btn-primary" type="submit" name="submit" value="Add" />
+		<input class="btn btn-primary" type="submit" name="submit" value="Add and Edit" />
 	</div>
 
 </form>

@@ -2,7 +2,7 @@
 
 <main>
 <div id="menu_buttons">
-	<button type="button" class="btn-solid theme-secondary"
+	<button type="button" class="btn btn-secondary"
 		data-bs-toggle="menu"
 		id="dropdownMenu1"
 		title="Menu-Options"

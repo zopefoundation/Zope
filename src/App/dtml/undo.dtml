@@ -22,7 +22,7 @@
 			<nav class="zmi-find-results nav row mb-2">
 				<div class="col-6">
 					<dtml-if first_transaction
-						><a class="btn-solid theme-primary" title="View later transactions"
+						><a class="btn btn-primary" title="View later transactions"
 							href="manage_UndoForm?first_transaction:int=<dtml-var expr="first_transaction*2-last_transaction"
 							>&last_transaction:int=&dtml-first_transaction;&PrincipiaUndoBatchSize:int=&dtml-PrincipiaUndoBatchSize;"
 							><i class="fas fa-chevron-left"></i>&nbsp;&nbsp;Later Transactions</a>
@@ -30,9 +30,9 @@
 						&nbsp;
 					</dtml-if>
 				</div>
-				<div class="col-6 text-end">
+				<div class="col-6 text-right">
 					<dtml-if expr="_.len(undoable_transactions) == PrincipiaUndoBatchSize"
-						><a class="btn-solid theme-primary" title="View earlier transactions"
+						><a class="btn btn-primary" title="View earlier transactions"
 							href="manage_UndoForm?first_transaction:int=&dtml-last_transaction;&last_transaction:int=<dtml-var expr="last_transaction+PrincipiaUndoBatchSize"
 							>&PrincipiaUndoBatchSize:int=&dtml-PrincipiaUndoBatchSize;"
 							>Earlier Transactions&nbsp;&nbsp;<i class="fas fa-chevron-right"></i></a>
@@ -47,7 +47,7 @@
 					<dtml-in undoable_transactions mapping>
 						<tr>
 							<td>
-								<div class=" text-end"><input class="check" type="checkbox" name="transaction_info:list" value="&dtml-id;" /></div>
+								<div class=" text-right"><input class="form-check-input" type="checkbox" name="transaction_info:list" value="&dtml-id;" /></div>
 							</td>
 							<td>
 								<dtml-var description html_quote newline_to_br>
@@ -62,14 +62,14 @@
 			</table>
 
 			<div class="zmi-controls">
-				<input class="btn-solid theme-primary" type="submit" name="submit" value=" Undo " />
+				<input class="btn btn-primary" type="submit" name="submit" value=" Undo " />
 			</div>
 
 		</form>
 
 	<dtml-else>
 
-		<div class="alert theme-warning mt-4">There are no transactions that can be undone.</div>
+		<div class="alert alert-warning mt-4">There are no transactions that can be undone.</div>
 
 </dtml-if>
 

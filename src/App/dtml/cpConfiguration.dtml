@@ -14,12 +14,12 @@
   <table class="table table-sm table-striped">
     <dtml-in manage_getConfiguration mapping sort="name">
       <tr>
-        <th class="fg-2">&dtml-name;</th>
+        <th class="text-muted">&dtml-name;</th>
         <td class="code text-nowrap">&dtml-value;</td>
       </tr>
     </dtml-in>
     <tr>
-      <th class="fg-2">Python path (sys.path)</th>
+      <th class="text-muted">Python path (sys.path)</th>
       <td class="code text-nowrap">
         <dtml-in manage_getSysPath>
           <dtml-var sequence-item><br/>
