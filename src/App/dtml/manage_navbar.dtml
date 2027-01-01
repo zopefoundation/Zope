@@ -22,10 +22,10 @@
     </li>
     </dtml-let>
 
-    <li id="toggle_menu" class="d-none d-sm-flex desktop"
+      <li id="toggle_menu" class="form-inline desktop hidden-xs"
         title="Show/Hide Tree Menu of the Navigation Context"
         data-title_inactive="STATUS INACTIVE: Tree Menu Button is only active on List Views. Navigate up a level to show the tree view again."
-        data-is_folderish="<dtml-var "(manage_main != manage) and 1 or 0">">
+        data-is_folderish="<dtml-var " (manage_main != manage) and 1 or 0">">
       <a href="<dtml-var "(manage_main != manage) and './' or '../'">manage?came_from=&dtml-URL;"
           target="_parent" onclick="javascript:if ( manage_menu ) {window.parent.frames[0].menu_toggle();return false;} else { return true; }">
          <i class="fa fa-sitemap"></i>
