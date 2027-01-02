@@ -64,9 +64,8 @@
 		<form action="manage_upload" method="post" enctype="multipart/form-data" class="zmi-image zmi-upload mt-4">
 			<div class="input-group" title="Select Local File for Uploading">
 				<div class="custom-file">
-					<input type="file" name="file" class="custom-file-input" id="file-data" value=""
-						onchange="$('.custom-file label span').html($(this).val().replace(/^.*(\\|\/|\:)/, ''));" />
-					<label class="custom-file-label" for="file-data"><span>Choose file</span></label>
+					<input type="file" name="file" class="form-control custom-file-input" id="file-data"
+						aria-label="Choose file" />
 				</div>
 				<div class="input-group-append">
 					<input class="btn btn-outline-secondary" type="submit" value="Upload File" />

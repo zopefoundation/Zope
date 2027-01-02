@@ -6,6 +6,8 @@ from Testing.ZopeTestCase.placeless import temporaryPlacelessSetUp
 from Testing.ZopeTestCase.placeless import zcml
 from zope.security.management import endInteraction
 
+from .tests_browser import ZMIBrowserTests  # noqa: F401
+
 
 basic_auth = "{0.user_name}:{0.user_password}".format(Testing.ZopeTestCase)
 
@@ -59,6 +61,18 @@ class SubscriberTests(Testing.ZopeTestCase.FunctionalTestCase):
         body = self.call_manage_main()
         for path in js_paths(None):
             self.assertIn(f'src="{self.resources_base_path}{path}"', body)
+        jquery_path = (
+            f'{self.resources_base_path}'
+            '/++resource++zmi/jquery-4.1.0.min.js'
+        )
+        self.assertIn(f'<script src="{jquery_path}"></script>', body)
+        bundle_path = (
+            f'{self.resources_base_path}'
+            '/++resource++zmi/bootstrap-6.0.0/bootstrap.bundle.min.js'
+        )
+        self.assertIn(
+            f'<script type="module" src="{bundle_path}"></script>',
+            body)
 
 
 class SubscriberTestsUserFromRootUserFolderViewingRootFolder(SubscriberTests):

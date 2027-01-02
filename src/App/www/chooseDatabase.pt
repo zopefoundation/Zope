@@ -1,6 +1,6 @@
 <h1 tal:replace="structure context/manage_page_header" />
 <h2 tal:define="management_view string:Databases"
-    tal:replace="structure context/manage_tabs" />
+	tal:replace="structure context/manage_tabs" />
 
 <main class="container-fluid">
 
@@ -9,17 +9,38 @@
 	to get into it's <em>Database Manager</em>.
 </p>
 
-<ol tal:define="databases python:context.getDatabaseNames(quote=True);">
-	<li tal:repeat="info databases">
-		<i class="fa fa-database text-secondary ml-3 mr-2"></i>
-		<a class="font-weight-bold"
-			tal:define="name python: info[0]; qname python: info[1]"
-			tal:attributes="href string:${context/absolute_url}/${qname}/manage_main"
-			tal:content="name">
-			Main
-		</a>
-	</li>
-</ol>
+
+<table class="table table-striped"
+	tal:define="databases python:context.getDatabaseNames(quote=True);">
+	<thead>
+		<tr>
+			<th scope="col"></th>
+			<th scope="col">Database</th>
+			<th scope="col" class="w-100"></th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr tal:repeat="info databases">
+			<td tal:content="repeat/info/number" style="vertical-align: middle">1</td>
+			<td>
+				<a class="input-group" role="group" aria-label="Database Selection"
+					tal:define="name python: info[0]; qname python: info[1]"
+					tal:attributes="href string:${context/absolute_url}/${qname}/manage_main">
+					<span class="btn btn-secondary btn-group-prepend"
+						style="border-top-right-radius: 0;border-bottom-right-radius: 0;">
+						<i class="fa fa-database"></i>
+					</span>
+					<span class="btn btn-primary font-weight-bold form-control"
+						style="border-top-left-radius: 0;border-bottom-left-radius: 0;"
+						tal:content="name">
+						Main
+					</span>
+				</a>
+			</td>
+			<td></td>
+		</tr>
+	</tbody>
+</table>
 
 </main>
 

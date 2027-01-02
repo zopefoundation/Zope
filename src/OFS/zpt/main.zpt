@@ -212,10 +212,6 @@
     // +++++++++++++++++++++++++++
     // Icon Tooltips
     // +++++++++++++++++++++++++++
-    $('td.zmi-object-type i').tooltip({
-      'placement': 'top'
-    });
-
     // +++++++++++++++++++++++++++
     // Tablefilter/Search Element
     // +++++++++++++++++++++++++++
@@ -233,7 +229,7 @@
       }
 
       // Set Focus to Tablefilter only when Modal Dialog is not Shown
-      if (!$('#zmi-modal').hasClass('show')) {
+      if (!document.getElementById('zmi-modal')?.open) {
         $('#tablefilter').focus();
         // Prevent Submitting a form by hitting Enter
         // https://stackoverflow.com/questions/895171/prevent-users-from-submitting-a-form-by-hitting-enter

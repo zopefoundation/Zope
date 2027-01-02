@@ -3,9 +3,642 @@
 
 /* ZOPE 4+ Base Styles */
 
-@media (max-width: 576px) {
-	.hidden-xs {
-		display:none;
+/* The ZMI dark mode below inverts a light page, so Bootstrap must stay light */
+:root {
+	color-scheme: light;
+}
+
+/* BOOTSTRAP 6 DEFAULTS ADJUSTED TO THE ZMI DESIGN (formerly Bootstrap 4.6) */
+
+/* Bootstrap's design tokens are unlayered, so these have to be unlayered too */
+:root {
+	--bs-fg-body: #212529;
+	--bs-border-color: #dee2e6;
+	--bs-link-color: #007bff;
+	--bs-link-hover-color: #0056b3;
+	--bs-radius-5: .25rem;
+	--bs-radius-7: .3rem;
+}
+
+/* Spacing utilities with the former scale. Bootstrap 6 hardcodes smaller
+   values in its utilities layer, which only unlayered rules override.
+   !important as in Bootstrap 4. */
+.mb-2 { margin-bottom: .5rem !important; }
+.mb-4 { margin-bottom: 1.5rem !important; }
+.mb-5 { margin-bottom: 3rem !important; }
+.me-2 { margin-right: .5rem !important; }
+.me-3 { margin-right: 1rem !important; }
+.ms-2 { margin-left: .5rem !important; }
+.ms-3 { margin-left: 1rem !important; }
+.ms-4 { margin-left: 1.5rem !important; }
+.mt-2 { margin-top: .5rem !important; }
+.mt-3 { margin-top: 1rem !important; }
+.mt-4 { margin-top: 1.5rem !important; }
+.mt-5 { margin-top: 3rem !important; }
+.mx-3 { margin-inline: 1rem !important; }
+.my-3 { margin-block: 1rem !important; }
+.my-5 { margin-block: 3rem !important; }
+.p-3 { padding: 1rem !important; }
+.pe-3 { padding-right: 1rem !important; }
+.ps-3 { padding-left: 1rem !important; }
+.pt-4 { padding-top: 1.5rem !important; }
+.px-4 { padding-inline: 1.5rem !important; }
+
+/* Bootstrap 4 utilities used by Zope templates. */
+.ml-1 { margin-left: .25rem !important; }
+.ml-2 { margin-left: .5rem !important; }
+.ml-3 { margin-left: 1rem !important; }
+.ml-4 { margin-left: 1.5rem !important; }
+.mr-1 { margin-right: .25rem !important; }
+.mr-2 { margin-right: .5rem !important; }
+.mr-3 { margin-right: 1rem !important; }
+.pl-3 { padding-left: 1rem !important; }
+.pr-3 { padding-right: 1rem !important; }
+.float-left { float: left !important; }
+.bg-light { background-color: #f8f9fa !important; }
+.font-weight-bold { font-weight: 700 !important; }
+.rounded-right {
+	border-top-right-radius: .25rem !important;
+	border-bottom-right-radius: .25rem !important;
+}
+.sr-only {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+.sr-only-focusable:not(:focus):not(:focus-within) {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+.sr-only.sr-only-focusable:focus,
+.sr-only.sr-only-focusable:focus-within {
+	position: static !important;
+	width: auto;
+	height: auto;
+	overflow: visible;
+	clip: auto;
+	white-space: normal;
+}
+@media (min-width: 576px) {
+	.d-sm-block { display: block !important; }
+	.d-sm-flex { display: flex !important; }
+	.d-sm-inline { display: inline !important; }
+	.d-sm-table-cell { display: table-cell !important; }
+	.ml-sm-auto { margin-left: auto !important; }
+	.justify-content-sm-center { justify-content: center !important; }
+}
+@media (min-width: 768px) {
+	.d-md-block { display: block !important; }
+	.d-md-none { display: none !important; }
+}
+@media (max-width: 575.98px) {
+	.hidden-xs { display: none !important; }
+	.table-responsive-sm {
+		display: block;
+		width: 100%;
+		overflow-x: auto;
+	}
+}
+
+/* The tabs collapse on small screens only; .collapse is a Bootstrap utility */
+.zmi nav#tabs {
+	/* Bootstrap 6 makes navbars size containers, which breaks max-content */
+	container-type: normal;
+}
+.zmi a.btn-solid.theme-secondary {
+	color: #fff;
+}
+#menu_buttons button[data-bs-toggle="menu"] {
+	min-height: 0;
+	padding: 0;
+	vertical-align: top;
+}
+#menu_buttons .menu {
+	top: 42px !important; /* below the button bar, not below the button */
+	row-gap: 0;
+}
+#menu_buttons .menu .menu-divider {
+	opacity: 0;
+}
+header.navbar ul.navbar-nav li.zmi-addItemSelect {
+	align-items: center;
+}
+header.navbar ul.navbar-nav li.zmi-addItemSelect form.form-group {
+	margin-bottom: 0;
+}
+header.navbar {
+	justify-content: flex-start;
+}
+#zmi-modal {
+	margin-top: 1.75rem;
+}
+#zmi-modal:focus {
+	outline: none;
+}
+#zmi-modal::backdrop {
+	backdrop-filter: none;
+}
+#zmi-modal .btn-close {
+	all: unset;
+	margin-left: auto;
+	cursor: pointer;
+	font-size: 1.5rem;
+	font-weight: 700;
+	line-height: 1;
+	opacity: .5;
+}
+#zmi-modal .btn-close:hover {
+	opacity: .75;
+}
+#zmi-modal .btn-close:focus-visible {
+	outline: auto;
+}
+#zmi-modal .btn-close::before {
+	content: "\00d7";
+}
+@media (min-width: 576px) {
+	#zmi-modal {
+		width: fit-content;
+	}
+	/* must be unlayered to win against Bootstrap's .d-none */
+	.d-sm-block {
+		display: block;
+	}
+	/* column widths of inputs outside of a row */
+	.form-control.sm\:col-2,
+	.form-control.col-sm-2 {
+		width: 16.667%;
+	}
+	.form-control.sm\:col-6,
+	.form-control.col-sm-6 {
+		width: 50%;
+	}
+}
+@media (min-width: 768px) {
+	.form-control.md\:col-3,
+	.form-control.col-md-3 {
+		width: 25%;
+	}
+}
+@media (min-width: 768px) {
+	#tabs_items.collapse {
+		display: flex;
+		block-size: auto;
+		overflow: visible;
+	}
+}
+
+/* Bootstrap's "custom" layer overrides its components, but not its utilities.
+   The unlayered rules further down override both. */
+@layer custom {
+	/* TYPOGRAPHY */
+	a {
+		text-decoration: none;
+	}
+	a:hover {
+		color: #0056b3;
+	}
+	h1, h2, h3, h4, h5, h6 {
+		font-weight: 500;
+		line-height: 1.2;
+	}
+	code {
+		padding: 0;
+		background: none;
+		color: #e83e8c;
+		font-size: 87.5%;
+	}
+	hr {
+		margin: 1rem 0;
+		border: 0;
+		border-top: 1px solid rgba(0, 0, 0, .1);
+		opacity: 1;
+	}
+
+	/* FORMS */
+	/* not `.form-label`: add-ons use it on table cells, too */
+	label {
+		display: inline-block;
+		margin-bottom: .5rem;
+		font-size: inherit;
+		font-weight: 400;
+		line-height: 1.5;
+	}
+	th.form-label {
+		font-weight: bold;
+	}
+	.form-group {
+		display: block;
+		margin-bottom: 1rem;
+	}
+	.form-group.row,
+	.form-group.d-flex,
+	.form-group.form-inline,
+	.form-inline {
+		display: flex;
+	}
+	.form-inline {
+		flex-wrap: wrap;
+		align-items: center;
+	}
+	@media (min-width: 576px) {
+		.form-inline .form-control:not([class*="col-"]) {
+			display: inline-block;
+			width: auto;
+			vertical-align: middle;
+		}
+		.form-inline label {
+			margin-bottom: 0;
+		}
+	}
+	/* Column gutters as in Bootstrap 4: padding instead of gap */
+	.form-group {
+		gap: 0;
+	}
+	.form-group.row {
+		--bs-gutter-x: 0px;
+		--bs-gutter-y: 0px;
+		margin-inline: -15px;
+	}
+	.form-group.row > [class*="col"] {
+		padding-inline: 15px;
+	}
+	/* Bootstrap 6 stretches every child of a row, not only the columns */
+	.row > :not([class*="col"]) {
+		width: auto;
+		flex-shrink: 1;
+	}
+	.form-text {
+		display: block;
+		margin-top: .25rem;
+		font-size: inherit;
+		color: inherit;
+	}
+	small,
+	.small {
+		font-size: 80%;
+	}
+	small.form-text {
+		font-size: 80%;
+	}
+	.form-control {
+		border-color: #ced4da;
+		box-shadow: none;
+		color: #495057;
+	}
+	.form-control:disabled,
+	.form-control[readonly] {
+		background-color: #e9ecef;
+	}
+	input.check,
+	input.form-check-input:not(.form-check > .form-check-input) {
+		all: revert;
+		margin-right: .25rem;
+	}
+	input.check::before,
+	input.check::after,
+	input.form-check-input:not(.form-check > .form-check-input)::before,
+	input.form-check-input:not(.form-check > .form-check-input)::after {
+		content: none;
+	}
+	input.check + label,
+	input.form-check-input:not(.form-check > .form-check-input) + label {
+		margin-bottom: 0;
+	}
+	.form-check {
+		position: relative;
+		padding-left: 1.25rem;
+	}
+	.form-check-input {
+		position: absolute;
+		margin: .3rem 0 0 -1.25rem;
+	}
+	.form-check-label {
+		margin-bottom: 0;
+	}
+	#mod.form-control {
+		flex: 0 0 25%;
+	}
+
+	/* BUTTONS */
+	.btn-outline.theme-secondary {
+		color: #6c757d;
+		border-color: #6c757d;
+	}
+	.btn-outline.theme-secondary:hover,
+	.btn-solid.theme-secondary {
+		background: #6c757d;
+		border-color: #6c757d;
+		color: #fff;
+	}
+	.btn-solid.theme-secondary:hover {
+		background: #5a6268;
+		color: #fff;
+	}
+
+	/* TABLES */
+	.table {
+		--bs-table-bg: transparent;
+		margin-bottom: 1rem;
+	}
+	.table > :not(caption) > * > * {
+		padding: .75rem;
+		background-color: transparent;
+		box-shadow: none;
+		border-block-width: 1px 0;
+		border-block-style: solid;
+		border-color: #dee2e6;
+	}
+	.table-sm > :not(caption) > * > *,
+	.table tr.table-sm > * {
+		padding: .3rem;
+	}
+	.table > thead > tr > * {
+		vertical-align: bottom;
+		border-bottom-width: 2px;
+	}
+	.table-bordered > :not(caption) > * > * {
+		border: 1px solid #dee2e6;
+	}
+	.table-borderless > :not(caption) > * > * {
+		border: 0;
+	}
+	.table-striped > tbody > tr:nth-of-type(odd) {
+		background-color: rgba(0, 0, 0, .025);
+	}
+	.table-hover > tbody > tr:hover {
+		background-color: rgba(0, 0, 0, .05);
+	}
+	.thead-light > tr > * {
+		color: #495057;
+	}
+	.table > thead.thead-light > tr > * {
+		background-color: #e9ecef;
+	}
+
+	/* NAVIGATION */
+	.navbar {
+		min-height: 0;
+		padding: .5rem 1rem;
+		flex-wrap: wrap;
+		justify-content: space-between;
+	}
+	.navbar-nav {
+		flex-direction: row;
+		gap: 0;
+	}
+	.navbar-brand {
+		margin-right: 1rem;
+		padding-block: .3125rem;
+	}
+	.nav {
+		gap: 0;
+		margin-bottom: 0;
+		padding-left: 0;
+		list-style: none;
+	}
+	.nav-tabs {
+		box-shadow: none;
+		border-bottom: 1px solid #dee2e6;
+	}
+	.nav-tabs .nav-link {
+		display: block;
+		margin-bottom: -1px;
+		border: 1px solid transparent;
+		border-radius: .25rem .25rem 0 0;
+		font-weight: 400;
+		line-height: 1.5;
+	}
+	.nav-tabs .nav-link:hover {
+		border-color: #e9ecef #e9ecef #dee2e6;
+	}
+	#tabs_items {
+		flex-basis: 100%;
+	}
+	@media (min-width: 768px) {
+		#tabs_items {
+			flex-basis: calc(100% + 2rem);
+			margin-inline: -1rem;
+		}
+	}
+	.zmi-controls .input-group > * {
+		margin-inline-start: 0;
+		border-radius: .25rem;
+	}
+	header.navbar {
+		align-items: center;
+	}
+	header .form-control-sm {
+		min-height: 0;
+		height: calc(1.5em + .5rem + 2px);
+		padding: .25rem .5rem;
+	}
+	.breadcrumb {
+		gap: 0;
+		margin: 0 0 1rem;
+		padding: .75rem 1rem;
+	}
+	.breadcrumb-item {
+		display: block;
+	}
+
+	/* COMPONENTS */
+	.alert {
+		display: block;
+		padding: .75rem 1.25rem;
+		border-radius: .25rem;
+	}
+	.alert.theme-info, .alert-info {
+		color: #0c5460;
+		background-color: #d1ecf1;
+		border-color: #bee5eb;
+	}
+	.alert.theme-success, .alert-success {
+		color: #155724;
+		background-color: #d4edda;
+		border-color: #c3e6cb;
+	}
+	.alert.theme-warning, .alert-warning {
+		color: #856404;
+		background-color: #fff3cd;
+		border-color: #ffeeba;
+	}
+	.alert.theme-danger, .alert-danger {
+		color: #721c24;
+		background-color: #f8d7da;
+		border-color: #f5c6cb;
+	}
+	.alert-secondary {
+		background-color: #e2e3e5;
+		border-color: #d6d8db;
+		color: #383d41;
+	}
+	.list-group {
+		padding-left: 0;
+	}
+	.list-group-item {
+		display: block;
+		padding: .75rem 1.25rem;
+	}
+
+	/* BOOTSTRAP 4 CLASSES STILL USED BY ADD-ON PRODUCTS */
+	.btn {
+		display: inline-block;
+		padding: .375rem .75rem;
+		border: 1px solid transparent;
+		border-radius: .25rem;
+		background: transparent;
+		line-height: 1.5;
+		vertical-align: middle;
+		cursor: pointer;
+	}
+	.btn-primary {
+		background: #007bff;
+		border-color: #007bff;
+		color: #fff;
+	}
+	.btn-primary:hover {
+		background: #0069d9;
+		border-color: #0062cc;
+		color: #fff;
+	}
+	.btn-danger,
+	.btn-danger > * {
+		background: #dc3545;
+		border-color: #dc3545;
+		color: #fff;
+	}
+	.btn-danger:hover {
+		background: #c82333;
+		border-color: #bd2130;
+		color: #fff;
+	}
+	.btn-secondary,
+	.btn-secondary > * {
+		background: #6c757d;
+		border-color: #6c757d;
+		color: #fff;
+	}
+	.btn-secondary:hover {
+		background: #5a6268;
+		border-color: #545b62;
+		color: #fff;
+	}
+	.btn.disabled, .btn:disabled {
+		opacity: .65;
+		cursor: default;
+	}
+	.badge-warning {
+		color: #212529;
+		background-color: #ffc107;
+	}
+	.text-muted,
+	.text-secondary {
+		color: #6c757d;
+	}
+	.text-primary { color: #007bff; }
+	.text-success { color: #28a745; }
+	.text-danger { color: #dc3545; }
+	.text-warning { color: #ffc107; }
+	.text-dark { color: #343a40; }
+	.lead {
+		font-size: 1.25rem;
+		font-weight: 300;
+	}
+	.btn-light {
+		background: #f8f9fa;
+		border-color: #f8f9fa;
+		color: #212529;
+	}
+	.btn-outline-secondary,
+	.btn-default {
+		border-color: #6c757d;
+		color: #6c757d;
+	}
+	.btn-outline-secondary:hover,
+	.btn-default:hover {
+		background: #6c757d;
+		color: #fff;
+	}
+	.text-right {
+		text-align: right;
+	}
+	.form-control-file {
+		display: block;
+		width: 100%;
+	}
+	.input-group > .input-group-prepend:not(.form-control),
+	.input-group > .input-group-append:not(.form-control) {
+		display: flex;
+	}
+	/* Bootstrap 4's styled file input; show the native one instead */
+	.custom-file {
+		flex: 1 1 auto;
+		width: 1%;
+		min-width: 0;
+	}
+	.custom-file-input {
+		box-sizing: border-box;
+		width: 100%;
+		height: calc(1.5em + .75rem + 2px);
+		padding: .3rem .75rem;
+		border: 1px solid #ced4da;
+		border-radius: .25rem 0 0 .25rem;
+	}
+	.custom-file-label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+	.col-sm-1:not(.form-control), .col-sm-2:not(.form-control), .col-sm-3:not(.form-control), .col-sm-4:not(.form-control), .col-sm-5:not(.form-control), .col-sm-6:not(.form-control),
+	.col-sm-7:not(.form-control), .col-sm-8:not(.form-control), .col-sm-9:not(.form-control), .col-sm-10:not(.form-control), .col-sm-11:not(.form-control), .col-sm-12:not(.form-control),
+	.col-md-1:not(.form-control), .col-md-2:not(.form-control), .col-md-3:not(.form-control), .col-md-4:not(.form-control), .col-md-5:not(.form-control), .col-md-6:not(.form-control),
+	.col-md-7:not(.form-control), .col-md-8:not(.form-control), .col-md-9:not(.form-control), .col-md-10:not(.form-control), .col-md-11:not(.form-control), .col-md-12:not(.form-control) {
+		padding-inline: 0;
+	}
+	@media (min-width: 576px) {
+		.col-sm-1 { flex: 0 0 auto; width: 8.333%; }
+		.col-sm-2 { flex: 0 0 auto; width: 16.667%; }
+		.col-sm-3 { flex: 0 0 auto; width: 25%; }
+		.col-sm-4 { flex: 0 0 auto; width: 33.333%; }
+		.col-sm-5 { flex: 0 0 auto; width: 41.667%; }
+		.col-sm-6 { flex: 0 0 auto; width: 50%; }
+		.col-sm-7 { flex: 0 0 auto; width: 58.333%; }
+		.col-sm-8 { flex: 0 0 auto; width: 66.667%; }
+		.col-sm-9 { flex: 0 0 auto; width: 75%; }
+		.col-sm-10 { flex: 0 0 auto; width: 83.333%; }
+		.col-sm-11 { flex: 0 0 auto; width: 91.667%; }
+		.col-sm-12 { flex: 0 0 auto; width: 100%; }
+	}
+	@media (min-width: 768px) {
+		.col-md-1 { flex: 0 0 auto; width: 8.333%; }
+		.col-md-2 { flex: 0 0 auto; width: 16.667%; }
+		.col-md-3 { flex: 0 0 auto; width: 25%; }
+		.col-md-4 { flex: 0 0 auto; width: 33.333%; }
+		.col-md-5 { flex: 0 0 auto; width: 41.667%; }
+		.col-md-6 { flex: 0 0 auto; width: 50%; }
+		.col-md-7 { flex: 0 0 auto; width: 58.333%; }
+		.col-md-8 { flex: 0 0 auto; width: 66.667%; }
+		.col-md-9 { flex: 0 0 auto; width: 75%; }
+		.col-md-10 { flex: 0 0 auto; width: 83.333%; }
+		.col-md-11 { flex: 0 0 auto; width: 91.667%; }
+		.col-md-12 { flex: 0 0 auto; width: 100%; }
 	}
 }
 
@@ -106,16 +739,26 @@ a:hover {
 .zmi-controls > * {
 	margin-bottom:.6rem;
 }
-.zmi .zmi-controls .btn.btn-primary,
-.zmi a.btn.btn-primary,
-.zmi input.btn.btn-primary,
-.zmi .btn-primary:not(:disabled):not(.disabled):active {
+.zmi-controls > .m-0 {
+	margin-bottom:0;
+}
+/* A full width bar without gutters, as the Bootstrap 4 row was */
+.zmi-controls.row {
+	margin-inline:-15px;
+	gap:0;
+}
+.zmi .zmi-controls .btn-solid.theme-primary,
+.zmi a.btn-solid.theme-primary,
+.zmi input.btn-solid.theme-primary,
+.zmi .btn.btn-primary,
+.zmi .btn-solid.theme-primary:not(:disabled):active {
   background-color:white !important;
   color:#6c757d;
   border-color:#6c757d;
 }
-.zmi-controls .btn.btn-primary:hover,
-input.btn.btn-primary:hover {
+.zmi-controls .btn-solid.theme-primary:hover,
+.zmi .btn.btn-primary:hover,
+input.btn-solid.theme-primary:hover {
   background-color:#e9ecef !important;
 }
 
@@ -278,22 +921,28 @@ form.zmi-upload {
 	padding: 0.75rem 1rem;
 }
 .zmi form#objectItems .zmi-controls .input-group select {
-  max-width: 4rem;
+	max-width: 4rem;
 }
 @media (max-width: 768px) {
-    .zmi.zmi-Folder-Ordered form#objectItems .zmi-controls {
-      height: 7rem;
-    }
-   .zmi form#objectItems .zmi-controls > .input-group {
-    width:100%;
-    display:block;
-   }
-   .zmi form#objectItems .zmi-controls .input-group .input-group {
-    margin-top:.5rem; 
-  }
+	.zmi.zmi-Folder-Ordered form#objectItems .zmi-controls {
+		height: 7rem;
+	}
+	.zmi form#objectItems .zmi-controls > .input-group {
+		width:100%;
+		display:block;
+	}
+	.zmi form#objectItems .zmi-controls .input-group .input-group {
+		margin-top:.5rem; 
+	}
+}
+.zmi .zmi-controls:not(:has(.input-group)) .btn:not(:last-child),
+.zmi .zmi-controls:not(:has(.input-group)) .btn-solid:not(:last-child) {
+	margin-right: 0.25rem;
 }
 @media (min-width: 960px) {
+	.zmi.zmi-manage_interfaces .zmi-controls > input.btn-solid,
 	.zmi.zmi-manage_interfaces .zmi-controls > input.btn,
+	.zmi form#objectItems .zmi-controls > .input-group input.btn-solid,
 	.zmi form#objectItems .zmi-controls > .input-group input.btn {
 		min-width:7rem;
 	}
@@ -328,13 +977,16 @@ form.zmi-upload {
 }
 
 
-.zmi main:not(.zmi-patch) > form > table.table {
+.zmi main:not(.zmi-patch) > form > table.table,
+.zmi main:not(.zmi-patch) > form > .zmi-table-bleed {
 	margin: 0 -1rem;
 	max-width: calc(100% + 1.9rem);
 	width: calc(100% + 1.9rem);
 }
 .zmi main > form > table.table tr th:last-child,
-.zmi main > form > table.table tr td:last-child {
+.zmi main > form > table.table tr td:last-child,
+.zmi main > form > .zmi-table-bleed > table.table tr th:last-child,
+.zmi main > form > .zmi-table-bleed > table.table tr td:last-child {
 	padding-right:1rem;
 }
 
@@ -360,9 +1012,14 @@ form.zmi-upload {
 		white-space:nowrap;
 	}
 }
+@media (min-width: 769px) {
+	.zmi.zmi-manage_access form[action='manage_reportUserPermissions'] label {
+		margin-bottom: 0;
+	}
+}
 @media (max-width: 768px) {
-	.zmi.zmi-manage_access form[action='manage_reportUserPermissions'] .form-group.row.form-inline input,
-	.zmi.zmi-manage_access form[action='manage_reportUserPermissions'] .form-group.row.form-inline label  {
+	.zmi.zmi-manage_access form[action='manage_reportUserPermissions'] .form-group.row.d-flex input,
+	.zmi.zmi-manage_access form[action='manage_reportUserPermissions'] .form-group.row.d-flex label  {
 		margin-bottom:.5rem;
 	}
 }
@@ -490,9 +1147,17 @@ td.zmi-rolename-check:hover {
 .zmi-userlist .list-group .list-group-item {
 	padding-left:2rem;
 }
-.zmi-controls input.form-check-input,
-.zmi-userlist .list-group .list-group-item input.form-check-input {
+.zmi-controls input.check,
+.zmi-userlist .list-group .list-group-item input.check {
 	margin-top:.4rem;
+}
+.zmi-controls .btn input.check,
+.zmi-controls .btn input.form-check-input {
+	margin-left: -1.25rem;
+}
+.zmi-userlist .list-group .list-group-item input.check {
+	position: absolute;
+	margin-left: -1.25rem;
 }
 .zmi-userlist .list-group .list-group-item i.fa-user {
 	margin-right:0.15rem;
@@ -577,28 +1242,45 @@ table.main-table td img {
 	color:silver;
 	height:42px;
 }
-#menu_buttons a.dropdown-toggle:hover,
-#menu_buttons.show a.dropdown-toggle {
+#menu_buttons button[data-bs-toggle="menu"] {
+	background: transparent;
+	border: 0;
+	color: silver;
+}
+#menu_buttons button[data-bs-toggle="menu"]::after {
+	content: "";
+	display: inline-block;
+	margin-left: .255em;
+	vertical-align: .255em;
+	border-top: .3em solid;
+	border-inline: .3em solid transparent;
+}
+#menu_buttons .menu .menu-item {
+	display: block;
+	padding: 0;
+	background: none;
+	font-size: 14px;
+}
+#menu_buttons button[data-bs-toggle="menu"]:hover,
+#menu_buttons button[data-bs-toggle="menu"][aria-expanded="true"] {
 	color:white;
 }
-#menu_buttons ul.dropdown-menu {
-	margin: 42px 0 0 0;
+#menu_buttons .menu {
+	margin: 0;
 	padding: 0.5em 1em;
 	font-size: 14px;
 	box-shadow: none;
-	transform: none !important;
 	line-height: 2.3;
-	left: 0 !important;
 	border: 0;
 	border-radius: 0;
 	background: #495057;
 	height: calc( 100vh - 42px );
 	width: 100%;
 }
-#menu_buttons ul.dropdown-menu li a {
+#menu_buttons .menu .menu-item {
 	color:silver;
 }
-#menu_buttons ul.dropdown-menu li a:hover {
+#menu_buttons .menu .menu-item:hover {
 	color:white;
 }
 
@@ -642,15 +1324,8 @@ div#menu_tree i.icon.icon-collapse-alt:focus {
 /* /MANAGE MENU */
 
 
-.zmi .btn.btn-primary.form-control-file {
-	border-color:#ced4da;
-}
-.zmi .custom-file label.custom-file-label span {
-	max-width: calc(100% - 80px);
-	display:inline-block;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
+.zmi input[type="file"].form-control {
+	max-width: 100%;
 }
 /* CUSTOM ICON: Folder (Ordered) */
 .far.fa-folder.zmi-icon-folder-ordered {
@@ -664,7 +1339,7 @@ div#menu_tree i.icon.icon-collapse-alt:focus {
 /* HEADER BAR */
 header.navbar {
 	background: black;
-	padding: .25rem 1rem;
+	padding: 0 1rem;
 	height:42px;
 }
 header .navbar-brand {
@@ -753,13 +1428,13 @@ header.navbar ul.navbar-nav li.zmi-addItemSelect select.form-control-sm:not([dis
 		display:inline-block;
 		cursor:pointer;
 	}
-	header.navbar #toggle_tabs:not(.collapsed) {
+	header.navbar #toggle_tabs[aria-expanded="true"] {
 		background: #e9ecef;
 		margin-left: -16px;
 		padding-left: 19px;
 		color: black;
 	}
-	header.navbar #toggle_tabs:not(.collapsed) i.fa.fa-bars:before {
+	header.navbar #toggle_tabs[aria-expanded="true"] i.fa.fa-bars:before {
 		content:"\f00d" !important;
 	}
 	.zmi nav[role="navigation"] {
@@ -836,15 +1511,15 @@ header.navbar ul.navbar-nav li.zmi-addItemSelect select.form-control-sm:not([dis
 	#zmi-modal {
 		padding-left:.5rem;
 	}
-	#zmi-modal .modal-dialog {
+	#zmi-modal {
 		max-width:-moz-fit-content;
 		max-width: fit-content;
 	}
-	#zmi-modal .modal-body {
+	#zmi-modal .dialog-body {
 		width:calc(100vw - 300px);
 		min-width:500px;
 	}
-	#zmi-modal .modal-body[data-add_type="addIdManager"] {
+	#zmi-modal .dialog-body[data-add_type="addIdManager"] {
 		min-width:800px;
 	}
 }
@@ -940,12 +1615,12 @@ header.navbar select.form-control-sm,
 .zmi-manage_menu #menu_buttons {
 	background: #354f67;
 }
-.zmi-manage_menu #menu_buttons ul.dropdown-menu  {
+.zmi-manage_menu #menu_buttons .menu  {
 	background-color:#646d75;
 }
 
 @media (min-width: 960px) {
-	.zmi-manage_menu #menu_buttons ul.dropdown-menu {
+	.zmi-manage_menu #menu_buttons .menu {
 		background-image:url("logo/Zope_white_opacity12.svg");
 		background-size:97%;
 		background-position: bottom center;
@@ -970,15 +1645,15 @@ header.navbar select.form-control-sm,
 }
 
 .zmi-connection_info {
-    display: none;
+	display: none;
 }
 
 #request_uri {
-    margin-bottom: 0;
+	margin-bottom: 0;
 }
 
 #conn_info {
-    margin-top: 1rem;
+	margin-top: 1rem;
 }
 
 /* EXAMPLE: IMPLANT YOUR LOGO */
@@ -987,7 +1662,7 @@ header.navbar select.form-control-sm,
 		height:100vh;
 	}
 	.zmi-manage_menu,
-	.zmi-manage_menu #menu_buttons ul.dropdown-menu {
+	.zmi-manage_menu #menu_buttons .menu {
 		background-size:contain;
 		background-position: bottom left;
 		background-repeat:no-repeat;
@@ -995,7 +1670,7 @@ header.navbar select.form-control-sm,
 	.zmi-manage_menu {
 		background-image:url("logo/Zope_black_opacity12.svg");
 	}
-	.zmi-manage_menu #menu_buttons ul.dropdown-menu  {
+	.zmi-manage_menu #menu_buttons .menu  {
 		background-image:url("logo/Zope_opacity12.svg");
 	}
 	@media (min-width: 768px) {

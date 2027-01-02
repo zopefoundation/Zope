@@ -30,12 +30,12 @@
                 <summary>
                   <b><dtml-var "request_info.get('REQUEST_METHOD')"> <dtml-var "request_info.get('REQUEST_URI') or request_info.get('PATH_INFO')"></b>
                 </summary>
-                <pre style="font-size:smaller"><dtml-var request_formatted html_quote></pre>
+                <pre class="text-muted fs-xs m-3"><dtml-var request_formatted html_quote></pre>
               <dtml-else>
                 <summary>
                   No request information available
                 </summary>
-                <pre style="font-size:smaller"><dtml-var info_formatted html_quote></pre>
+                <pre class="text-muted fs-xs m-3"><dtml-var info_formatted html_quote></pre>
               </dtml-if>
             </details>
           <dtml-else>

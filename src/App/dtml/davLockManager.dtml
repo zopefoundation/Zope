@@ -40,7 +40,7 @@
         <tbody>
           <dtml-in lockedobjs>
             <tr>
-      		<td class="zmi-object-check text-right"
+              <td class="zmi-object-check text-right"
                   onclick="$(this).children('input').trigger('click');">
                 <input type="checkbox" name="paths:list"
                        value="&dtml-sequence-key;"
