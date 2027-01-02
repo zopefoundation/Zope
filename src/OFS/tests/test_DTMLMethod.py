@@ -135,7 +135,7 @@ class DTMLMethodBrowserTests(Testing.ZopeTestCase.FunctionalTestCase):
         """It renders an error message if the object is locked."""
         _lock_item(self.app.dtml_meth)
         file_contents = b'<dtml-var "Hello!">'
-        self.browser.getControl('file').add_file(
+        self.browser.getControl(name='file').add_file(
             file_contents, 'text/plain', 'hello.dtml')
         self.browser.getControl('Upload File').click()
         self.assertIn('This DTML Method is locked.', self.browser.contents)
@@ -150,7 +150,7 @@ class DTMLMethodBrowserTests(Testing.ZopeTestCase.FunctionalTestCase):
     def test_manage_upload__file_uploaded(self):
         """It renders a success message if a file is uploaded."""
         file_contents = b'<dtml-var title_or_id>'
-        self.browser.getControl('file').add_file(
+        self.browser.getControl(name='file').add_file(
             file_contents, 'text/plain', 'hello.dtml')
         self.browser.getControl('Upload File').click()
         self.assertIn('Content uploaded.', self.browser.contents)
